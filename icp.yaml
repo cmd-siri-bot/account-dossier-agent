@@ -1,0 +1,89 @@
+# icp.yaml — v0.1
+# What I sell, who buys it, and how public signals map to pain.
+# The "Likely Pressures" and "Opening Angles" dossier sections are computed
+# AGAINST this file: signal detected in claims → pressure inferred → angle proposed.
+
+version: "0.1"
+updated: "2026-07-19"
+
+product:
+  name: "AP automation & global payables platform"   # Tipalti-flavored; swap freely
+  one_liner: >
+    Automates the full accounts-payable cycle — supplier onboarding, invoice
+    processing, approvals, tax compliance, and mass global payouts — so finance
+    teams scale without scaling headcount.
+  categories: [fintech, finance-ops, payments]
+
+target_company:
+  employee_range: [100, 2500]
+  stages: [series-b-plus, public]
+  strong_fit_segments:
+    - marketplaces_and_platforms      # high payee counts → payout pain
+    - saas_scaleups                   # international expansion → multi-entity AP
+    - adtech_media                    # publisher/creator payments
+    - ecommerce_retail
+  weak_fit: [pre-seed, services-only, heavy-regulated-banking]
+
+buyer_personas:
+  - role: "CFO"
+    cares_about: [close-speed, audit-readiness, headcount-efficiency, fraud-risk]
+  - role: "VP Finance / Controller"
+    cares_about: [manual-invoice-volume, approval-bottlenecks, erp-integration]
+  - role: "AP Manager"
+    cares_about: [supplier-onboarding, payment-errors, month-end-crunch]
+  - role: "Head of RevOps / BizOps"
+    cares_about: [systems-consolidation, data-visibility]
+
+# ------------------------------------------------------------------
+# THE PAIN MAP — the heart of the file.
+# Each entry: a detectable public signal → the pressure it implies →
+# the opening angle the outreach node is allowed to build from.
+# ------------------------------------------------------------------
+pain_map:
+  - signal: "Hiring 2+ AP clerks / AP specialists"
+    detect_in: [careers]
+    pressure: "Invoice volume is outgrowing manual processing"
+    angle: "Headcount avoidance: absorb volume growth without adding clerks"
+
+  - signal: "Hiring first Controller, Head of RevOps, or VP Finance"
+    detect_in: [careers, news]
+    pressure: "Finance function is professionalizing; systems audit likely imminent"
+    angle: "New-leader window: help the incoming leader ship a quick win"
+
+  - signal: "International expansion — new offices, entities, or markets announced"
+    detect_in: [news, press_release, filing]
+    pressure: "Cross-border payments, tax forms, and multi-entity AP complexity"
+    angle: "Global payouts + tax compliance without building an in-house ops team"
+
+  - signal: "ERP migration or NetSuite/Sage Intacct adoption mentioned"
+    detect_in: [careers, blog, news]
+    pressure: "Finance stack in flux; integrations being re-evaluated now"
+    angle: "Land during the migration window, not after it closes"
+
+  - signal: "10-K/MD&A risk language re: internal controls, manual processes, or fraud"
+    detect_in: [filing]
+    pressure: "Audit/SOX pressure on payables controls"
+    angle: "Controls and audit trail as the lead, ROI second"
+
+  - signal: "Marketplace/creator/publisher payout model in product description"
+    detect_in: [website, product_page]
+    pressure: "High payee counts, tax-form burden (1099/W-8), payment-error support load"
+    angle: "Payee self-service onboarding + mass payouts story"
+
+  - signal: "Rapid headcount growth (>30% YoY) or major funding round"
+    detect_in: [news, careers]
+    pressure: "Spend and supplier count scaling faster than finance processes"
+    angle: "Fix it at this size, before the mess compounds"
+
+disqualifiers:
+  - "Fewer than ~50 employees and no marketplace model"
+  - "Already a publicly referenced customer of ours"
+  - "Core business is payments infrastructure itself (competitor adjacency)"
+
+# Voice seeds: 2–3 real examples of outreach you'd actually send.
+# The outreach node imitates tone from these; facts still come only from claims.
+voice_examples:
+  - |
+    (paste a real email you'd send here — short, specific, one CTA)
+  - |
+    (second example — different pressure, same voice)

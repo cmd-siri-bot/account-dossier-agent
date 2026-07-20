@@ -1,0 +1,47 @@
+# demo_companies.yaml — v0.1
+# 9 targets: 5 public (rich filings), 4 well-covered private (tests thin-footprint honesty).
+# Edit freely — these are picked for source richness + plausible AP-automation fit,
+# not because you'd literally prospect them.
+
+public:
+  - name: Lightspeed Commerce
+    domain: lightspeedhq.com
+    filings: SEDAR        # also files with SEC (dual-listed) — good jurisdiction test
+    why: "Canadian, dual-listed, retail/hospitality platform — multi-entity, global suppliers"
+
+  - name: Docebo
+    domain: docebo.com
+    filings: SEDAR
+    why: "Canadian SaaS scaleup, international expansion story in filings"
+
+  - name: Klaviyo
+    domain: klaviyo.com
+    filings: EDGAR
+    why: "US SaaS, recent IPO cohort → dense risk-factor and growth language"
+
+  - name: Braze
+    domain: braze.com
+    filings: EDGAR
+    why: "US SaaS, global offices, good MD&A material"
+
+  - name: Duolingo
+    domain: duolingo.com
+    filings: EDGAR
+    why: "Consumer-facing but heavy contractor/creator payments angle"
+
+private:
+  - name: Wealthsimple
+    domain: wealthsimple.com
+    why: "Heavily covered Canadian fintech — rich Tier 3, no filings"
+
+  - name: StackAdapt
+    domain: stackadapt.com
+    why: "Toronto adtech — publisher payouts = strong pain_map hit"
+
+  - name: Faire
+    domain: faire.com
+    why: "Marketplace model — supplier payments at scale, good news coverage"
+
+  - name: Cohere
+    domain: cohere.com
+    why: "Deliberately thin-ish AP story — tests 'limited public footprint' behavior"
