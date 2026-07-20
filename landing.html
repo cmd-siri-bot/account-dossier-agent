@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>account-dossier-agent — evidence-grounded account research pipeline</title>
+<meta name="description" content="A multi-agent pipeline that turns public company data into a cited sales dossier and evidence-grounded outreach draft.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f6f7f9;
+    --card: #ffffff;
+    --border: #e3e5ea;
+    --text: #14161a;
+    --text-dim: #565c66;
+    --accent: #2f5fff;
+    --accent-soft: #eef1ff;
+    --mono-bg: #14161a;
+    --mono-text: #dfe4ee;
+    --good: #157a4a;
+    --shadow: 0 1px 2px rgba(20,22,26,0.04), 0 8px 24px rgba(20,22,26,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0f12;
+      --bg-alt: #16181d;
+      --card: #17191f;
+      --border: #2a2d35;
+      --text: #edeef1;
+      --text-dim: #9aa0ab;
+      --accent: #7c9bff;
+      --accent-soft: #1c2440;
+      --mono-bg: #0a0b0d;
+      --mono-text: #cdd4e0;
+      --good: #4fd394;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header.hero {
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+  .lede {
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 620px;
+    margin: 0 0 28px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+  }
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 0 0 28px;
+  }
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .pipeline { grid-template-columns: repeat(2, 1fr); } }
+  .stage {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 14px;
+    box-shadow: var(--shadow);
+  }
+  .stage .n {
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .stage h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 650; }
+  .stage p { font-size: 12.5px; color: var(--text-dim); margin: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 15.5px; margin: 0 0 8px; font-weight: 650; }
+  .card p { font-size: 14px; color: var(--text-dim); margin: 0; }
+  .card .tier {
+    display: inline-block;
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-bottom: 10px;
+  }
+  .principles { display: grid; gap: 18px; }
+  .principle { display: flex; gap: 14px; align-items: flex-start; }
+  .principle .mark {
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+  }
+  .principle h3 { font-size: 15px; margin: 0 0 4px; font-weight: 650; }
+  .principle p { font-size: 14px; color: var(--text-dim); margin: 0; }
+  .quote {
+    background: var(--mono-bg);
+    color: var(--mono-text);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  .quote .cite { color: var(--good); }
+  .quote .cmt { color: #7d869a; }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  footer { padding: 40px 0 80px; }
+  footer p { font-size: 13px; color: var(--text-dim); margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Agent pipeline · sales intelligence</span>
+    <h1>Every claim in the dossier traces back to a real quote.</h1>
+    <p class="lede">
+      account-dossier-agent turns a company's website, blog, job board, SEC
+      filings, and news coverage into a cited research dossier — and drafts
+      outreach that's only allowed to reference what the dossier actually
+      found.
+    </p>
+    <div class="badges">
+      <span class="badge">Python</span>
+      <span class="badge">Anthropic / Ollama</span>
+      <span class="badge">SQLite</span>
+      <span class="badge">SEC EDGAR</span>
+      <span class="badge">GDELT</span>
+      <span class="badge">Zero-key data sources</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Pipeline</h2>
+    <div class="pipeline">
+      <div class="stage">
+        <div class="n">01</div>
+        <h3>Scout</h3>
+        <p>Fetches the site, blog RSS, job board, SEC filings, and news — robots.txt-respecting, rate-limited, self-healing cache.</p>
+      </div>
+      <div class="stage">
+        <div class="n">02</div>
+        <h3>Extract</h3>
+        <p>One LLM call per source. Every claim needs a verbatim quote — no exact substring match, no claim.</p>
+      </div>
+      <div class="stage">
+        <div class="n">03</div>
+        <h3>Verify</h3>
+        <p>Corroborated by 2+ sources or one Tier‑1/2 source → verified. One Tier‑3 source → flagged, not trusted blindly.</p>
+      </div>
+      <div class="stage">
+        <div class="n">04</div>
+        <h3>Render</h3>
+        <p>A markdown dossier, every sentence footnoted [Cn] back to its source URL. Thin data renders thin — honestly.</p>
+      </div>
+      <div class="stage">
+        <div class="n">05</div>
+        <h3>Outreach</h3>
+        <p>Drafts email/LinkedIn copy that can only cite claims the dossier already verified — checked deterministically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Data sources — all free, none need an API key</h2>
+    <div class="grid2">
+      <div class="card">
+        <span class="tier">tier 1</span>
+        <h3>Site + blog/press RSS</h3>
+        <p>Homepage, about, product, pricing, careers — plus whatever the company's own blog or newsroom feed publishes, discovered automatically.</p>
+      </div>
+      <div class="card">
+        <span class="tier">tier 1</span>
+        <h3>ATS job boards</h3>
+        <p>Detects Greenhouse, Lever, or Ashby on the careers page and pulls exact role/department/location data straight from their public APIs — no LLM guesswork, no scraped text to mangle.</p>
+      </div>
+      <div class="card">
+        <span class="tier">tier 2</span>
+        <h3>SEC EDGAR filings</h3>
+        <p>Looks up the company's CIK and pulls its most recent filings, prioritizing short current reports (8-K/6-K) over giant annual reports so the LLM sees dense signal, not boilerplate.</p>
+      </div>
+      <div class="card">
+        <span class="tier">tier 3</span>
+        <h3>GDELT news search</h3>
+        <p>Queries the open GDELT news index for recent coverage. Lowest-trust tier by design — a single news hit is flagged, never silently treated as verified fact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Design principles</h2>
+    <div class="principles">
+      <div class="principle">
+        <span class="mark">01</span>
+        <div>
+          <h3>Evidence over inference</h3>
+          <p>Every claim carries a verbatim quote from its source, checked programmatically. If the model can't quote it exactly, the claim is rejected — printed, not hidden.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="mark">02</span>
+        <div>
+          <h3>Thin is honest</h3>
+          <p>A company with a limited public footprint gets a dossier that says so — "limited public footprint," not a padded paragraph of invented specifics.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="mark">03</span>
+        <div>
+          <h3>Deterministic where it counts</h3>
+          <p>Quote matching, citation checking, and pain-signal matching are plain code, not another LLM call asked to grade its own homework.</p>
+        </div>
+      </div>
+      <div class="principle">
+        <span class="mark">04</span>
+        <div>
+          <h3>Self-healing cache</h3>
+          <p>If extraction crashes mid-run after a source is already fetched, the next run notices nothing was actually mined from it and retries — instead of silently treating it as done forever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What outreach is allowed to say</h2>
+    <div class="quote"><span class="cmt"># Facts you may cite:</span>
+[C93] Acme Retail is hiring 2 AP clerks to join its finance team.
+
+<span class="cmt"># Draft:</span>
+"Hi AP Manager, I came across that Acme Retail is hiring
+2 AP clerks to join its finance team <span class="cite">[C93]</span>. We help finance
+teams scale without scaling headcount by automating the
+full accounts-payable cycle. Would you like to learn more?"
+
+<span class="cmt"># Checker:</span> passed — every citation resolves to an
+allowed claim, no uncited sentence contains a number, $, or %.</div>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <div class="stack">
+      <span class="badge">Python 3.11+</span>
+      <span class="badge">httpx</span>
+      <span class="badge">BeautifulSoup</span>
+      <span class="badge">SQLite</span>
+      <span class="badge">Anthropic API</span>
+      <span class="badge">Ollama</span>
+      <span class="badge">SEC EDGAR API</span>
+      <span class="badge">GDELT DOC 2.0</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>account-dossier-agent — a fixed, auditable pipeline: plain function calls, no agent framework, every output traceable to a source.</p>
+  </footer>
+</div>
+
+</body>
+</html>
