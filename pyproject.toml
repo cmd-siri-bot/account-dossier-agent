@@ -1,14 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "account-dossier-agent"
-version = "0.1.0"
-description = "Multi-agent account research pipeline — Phase 1: single-source spine"
+version = "2.0.0"
+description = "Researches any company on the web and writes a cited account brief, plus outreach that can only say what the brief proved"
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.27",
     "beautifulsoup4>=4.12",
     "pyyaml>=6.0",
-    "anthropic>=0.40",
+    "anthropic>=2.25,<3",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

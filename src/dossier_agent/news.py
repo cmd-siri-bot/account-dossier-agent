@@ -1,6 +1,6 @@
 """GDELT DOC 2.0 news search — Tier 3, free, no API key.
 
-Queries GDELT's public article-search index for the company name and fetches
+Runs when the research agent did not (offline, or --no-research). Queries GDELT's public article-search index for the company name and fetches
 each hit through the same fetch/clean pipeline as fetcher.py, tagged `news`,
 tier 3 — the lowest-trust tier, so a lone GDELT article only earns a claim
 `single_source` status (schema's own rule), never `verified`, unless it's
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from datetime import datetime
 from urllib.parse import quote
@@ -53,7 +54,6 @@ def _query_gdelt(company_name: str) -> list[dict]:
                 return json.loads(body).get("articles", [])
             except json.JSONDecodeError:
                 logger.warning("GDELT returned unparseable JSON for %r", company_name)
-                return []
         if attempt < QUERY_RETRIES:
             logger.info("GDELT query failed (attempt %d/%d) — retrying in %ds", attempt, QUERY_RETRIES, QUERY_RETRY_DELAY_SECONDS)
             time.sleep(QUERY_RETRY_DELAY_SECONDS)
@@ -64,13 +64,13 @@ def _query_gdelt(company_name: str) -> list[dict]:
 def discover_news(company_name: str) -> list[dict]:
     """Returns [{"url", "published_date", "html"}] for recent, on-topic articles."""
     articles = _query_gdelt(company_name)
-    name_lower = company_name.lower()
+    name_re = re.compile(rf"(?<!\w){re.escape(company_name)}(?!\w)", re.I)  # "Ramp", not "ramping"
 
     results = []
     for art in articles:
         title = art.get("title", "")
         art_url = art.get("url")
-        if not art_url or name_lower not in title.lower():
+        if not art_url or not name_re.search(title):
             continue
         _, html = net.fetch(art_url)
         if not html:

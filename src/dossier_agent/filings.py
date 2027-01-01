@@ -1,24 +1,17 @@
-"""SEC EDGAR filings discovery — Tier 2, free, no API key (just a descriptive
-User-Agent, already set in config.USER_AGENT).
+"""SEC EDGAR filings: Tier 2, free, no API key.
 
-Looks up a company's CIK from SEC's free ticker/title mapping, pulls its most
-recent non-ownership filings, and fetches each one through the same fetch
-discipline as net.py. A filing's primaryDocument is usually just a cover
-page — the substantive text (e.g. a press release exhibit) lives in sibling
-documents in the same accession folder, so each filing's index.json is
-walked to concatenate all its .htm documents into one combined text blob.
-Each filing's real filed-on date flows through as a fallback as_of_date,
-same pattern as newsroom.py's RSS pubDate.
+Finding the right filer matters more than finding a filer. The first version
+took the first ticker-file entry whose name started the same way, which matched
+Klaviyo to KLA Corp and Cohere to Coherent Corp. Now a filer is used only when:
+  1. its name equals the company's name, or extends it by whole words
+     ("Robinhood" -> "Robinhood Markets"), and
+  2. one of its own filings mentions the company's web domain.
+No confirmation means no filings. A missing source is better than another
+company's revenue.
 
-Prioritizes short, event-driven forms (8-K / 6-K for foreign private
-issuers) over giant annual/quarterly reports (10-K, 40-F) so the fixed
-per-run filing budget is spent on dense, well-dated content rather than
-mostly-boilerplate cover pages of a document too large to meaningfully
-fit in one LLM call anyway.
-
-SEDAR/SEDAR+ has no comparable public API (the CSA calls one a "longer-term
-objective") — a Canadian-only filer with no EDGAR match simply gets no Tier 2
-sources. That's an honest gap, not a bug.
+A filing's primaryDocument is often just a cover page, so the sibling documents
+(press-release exhibits) in the same accession are read too. SEDAR+ has no public
+API, so a Canadian-only filer simply gets no Tier 2 sources.
 """
 
 from __future__ import annotations
@@ -32,107 +25,93 @@ from . import net
 logger = logging.getLogger("dossier_agent.filings")
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-MAX_FILINGS = 5
+MAX_CURRENT_REPORTS = 4
 MAX_DOCS_PER_FILING = 4
+MAX_CANDIDATES = 3
+CURRENT_FORMS = ("8-K", "6-K", "10-Q")
+ANNUAL_FORMS = ("10-K", "20-F", "40-F")
 
-FORM_PRIORITY = ["8-K", "6-K", "DEF 14A", "10-Q", "20-F", "10-K", "40-F"]
-
-_SUFFIX_RE = re.compile(r"\b(inc|incorporated|corp|corporation|ltd|limited|llc|co|company)\.?\b", re.IGNORECASE)
-
-
-def _normalize(name: str) -> str:
-    name = _SUFFIX_RE.sub("", name.lower())
-    return re.sub(r"[^a-z0-9]+", " ", name).strip()
-
-
-def _is_noise_form(form: str) -> bool:
-    f = form.upper().strip()
-    if f in {"3", "3/A", "4", "4/A", "5", "5/A", "144"}:
-        return True
-    return f.startswith("SCHEDULE 13") or f.startswith("SC 13")
+_SUFFIX_RE = re.compile(
+    r"\b(inc|incorporated|corp|corporation|ltd|limited|llc|plc|co|company|holdings?|group|"
+    r"n\.?v|s\.?a|ag|se)\b\.?", re.I)
+_STATE_RE = re.compile(r"/[a-z]{2,3}/?\s*$", re.I)
 
 
-def _priority_index(form: str) -> int:
-    try:
-        return FORM_PRIORITY.index(form)
-    except ValueError:
-        return len(FORM_PRIORITY)
+def _words(name: str) -> list[str]:
+    name = _SUFFIX_RE.sub(" ", _STATE_RE.sub("", name.lower()))
+    return re.sub(r"[^a-z0-9]+", " ", name).split()
 
 
-def find_cik(company_name: str) -> str | None:
-    _, body = net.fetch(TICKERS_URL)
-    if not body:
-        return None
-    data = json.loads(body)
-    target = _normalize(company_name)
+def candidates(company_name: str, tickers: dict, ticker: str | None = None) -> list[dict]:
+    """Plausible filers, best first: given ticker, exact name, then whole-word extensions."""
+    target = _words(company_name)
     if not target:
-        return None
-    for entry in data.values():
-        title_norm = _normalize(entry.get("title", ""))
-        if title_norm and (title_norm == target or title_norm.startswith(target) or target.startswith(title_norm)):
-            return str(entry["cik_str"]).zfill(10)
-    return None
-
-
-def _list_filing_documents(cik_int: str, accession_nodash: str) -> list[str]:
-    _, body = net.fetch(f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession_nodash}/index.json")
-    if not body:
         return []
-    data = json.loads(body)
-    return [
-        item["name"] for item in data.get("directory", {}).get("item", [])
-        if item.get("name", "").lower().endswith((".htm", ".html")) and "index" not in item["name"].lower()
-    ]
+    ranked: dict[int, tuple] = {}
+    for entry in tickers.values():
+        name = _words(entry.get("title", ""))
+        same = name == target
+        extends = len(name) > len(target) and name[: len(target)] == target
+        by_ticker = bool(ticker) and entry.get("ticker", "").upper() == ticker.upper() and (
+            set(name) & set(target))
+        if same or extends or by_ticker:
+            rank = (not by_ticker, not same, len(name))
+            cik = entry["cik_str"]
+            if cik not in ranked or rank < ranked[cik][0]:
+                ranked[cik] = (rank, entry)
+    return [e for _, e in sorted(ranked.values(), key=lambda r: r[0])][:MAX_CANDIDATES]
 
 
-def discover_filings(company_name: str) -> list[dict]:
-    """Returns [{"url", "form", "filed_at", "text"}] for the most recent, most
-    relevant filings — text is already the concatenated, cleaned content of
-    every document in that filing."""
-    cik = find_cik(company_name)
-    if not cik:
-        logger.info("no EDGAR filer found for %r", company_name)
-        return []
-
+def _submissions(cik: str) -> list[dict]:
     _, body = net.fetch(f"https://data.sec.gov/submissions/CIK{cik}.json")
     if not body:
         return []
-    data = json.loads(body)
-    recent = data.get("filings", {}).get("recent", {})
-    forms = recent.get("form", [])
-    dates = recent.get("filingDate", [])
-    accessions = recent.get("accessionNumber", [])
-    primary_docs = recent.get("primaryDocument", [])
+    recent = json.loads(body).get("filings", {}).get("recent", {})
+    rows = zip(recent.get("form", []), recent.get("filingDate", []),
+               recent.get("accessionNumber", []), recent.get("primaryDocument", []))
+    return [{"form": f, "filed_at": d, "accession": a.replace("-", ""), "doc": doc}
+            for f, d, a, doc in rows if doc]
 
-    candidates = [
-        {"form": form, "filed_at": filed_at, "accession": accession, "doc": doc}
-        for form, filed_at, accession, doc in zip(forms, dates, accessions, primary_docs)
-        if doc and not _is_noise_form(form)
-    ]
-    candidates.sort(key=lambda c: c["filed_at"], reverse=True)
-    candidates.sort(key=lambda c: _priority_index(c["form"]))
-    candidates = candidates[:MAX_FILINGS]
 
-    cik_int = str(int(cik))
-    results = []
-    for c in candidates:
-        accession_nodash = c["accession"].replace("-", "")
-        doc_names = _list_filing_documents(cik_int, accession_nodash) or [c["doc"]]
+def _documents(cik_int: str, filing: dict) -> list[str]:
+    _, body = net.fetch(f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{filing['accession']}/index.json")
+    items = json.loads(body).get("directory", {}).get("item", []) if body else []
+    names = [i["name"] for i in items
+             if re.search(r"\.html?$", i.get("name", ""), re.I) and "index" not in i["name"].lower()
+             and not re.fullmatch(r"R\d+\.htm", i["name"])]
+    return [filing["doc"], *(n for n in names if n != filing["doc"])]
 
-        texts = []
-        for name in doc_names[:MAX_DOCS_PER_FILING]:
-            _, html = net.fetch(f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession_nodash}/{name}")
-            if html:
-                texts.append(net.html_to_text(html))
-        if not texts:
+
+def _read(cik_int: str, filing: dict) -> str:
+    limit = 1 if filing["form"] in ANNUAL_FORMS else MAX_DOCS_PER_FILING
+    texts = []
+    for name in _documents(cik_int, filing)[:limit]:
+        _, html = net.fetch(f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{filing['accession']}/{name}")
+        if html:
+            texts.append(net.html_to_text(html))
+    return "\n\n---\n\n".join(texts)
+
+
+def discover_filings(company_name: str, domain: str, ticker: str | None = None) -> list[dict]:
+    """[{"url", "form", "filed_at", "text"}] for the confirmed filer, or [] when none is confirmed."""
+    _, body = net.fetch(TICKERS_URL)
+    if not body:
+        return []
+    for entry in candidates(company_name, json.loads(body), ticker):
+        cik_int = str(entry["cik_str"])
+        rows = _submissions(cik_int.zfill(10))
+        current = [r for r in rows if r["form"] in CURRENT_FORMS][:MAX_CURRENT_REPORTS]
+        annual = [r for r in rows if r["form"] in ANNUAL_FORMS][:1]
+        read = [{**f, "text": _read(cik_int, f)} for f in annual + current]
+        read = [f for f in read if f["text"]]
+        if not any(net.mentions_domain(f["text"], domain) for f in read):
+            logger.info("EDGAR filer %r (CIK %s) never mentions %s: not the same company, skipping",
+                        entry["title"], cik_int, domain)
             continue
-
-        results.append({
-            "url": f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession_nodash}/{c['doc']}",
-            "form": c["form"],
-            "filed_at": c["filed_at"],
-            "text": "\n\n---\n\n".join(texts),
-        })
-
-    logger.info("found %d recent filing(s) for %r (CIK %s)", len(results), company_name, cik)
-    return results
+        logger.info("EDGAR filer confirmed: %r (CIK %s), %d filing(s)", entry["title"], cik_int, len(read))
+        return [{
+            "url": f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{f['accession']}/{f['doc']}",
+            "form": f["form"], "filed_at": f["filed_at"], "text": f["text"],
+        } for f in read]
+    logger.info("no confirmed EDGAR filer for %r", company_name)
+    return []

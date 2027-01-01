@@ -29,8 +29,7 @@ FEED_LINK_RE = re.compile(
 )
 
 FEED_PATH_GUESSES = [
-    "/feed", "/feed/", "/blog/feed", "/blog/feed/", "/blog/rss.xml", "/rss.xml",
-    "/rss", "/atom.xml", "/newsroom/feed", "/news/feed", "/press/feed",
+    "/feed", "/blog/feed", "/blog/rss.xml", "/rss.xml",  # the rest never hit in testing and cost 2s each
 ]
 
 MAX_ENTRIES = 5
@@ -61,9 +60,12 @@ def _parse_date(raw: str) -> str | None:
         pass
     for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d"):
         try:
-            return datetime.strptime(raw[: len(fmt) + 4], fmt).strftime("%Y-%m-%d")
+            return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
         except ValueError:
             continue
+    m = re.match(r"\d{4}-\d{2}-\d{2}", raw)  # fractional seconds and other ISO variants
+    if m:
+        return m[0]
     return None
 
 
@@ -94,9 +96,8 @@ def _parse_feed(xml_text: str) -> list[dict]:
     return entries
 
 
-def discover_newsroom_sources(base_url: str) -> list[dict]:
+def discover_newsroom_sources(base_url: str, homepage_html: str | None) -> list[dict]:
     """Returns [{url, source_type, status, html, published_date}] for recent entries."""
-    _, homepage_html = net.fetch(base_url)
     feed_url = _find_feed_url(base_url, homepage_html)
     if not feed_url:
         logger.info("no RSS/Atom feed found for %s", base_url)
@@ -106,7 +107,7 @@ def discover_newsroom_sources(base_url: str) -> list[dict]:
     if not feed_body:
         return []
 
-    entries = _parse_feed(feed_body)[:MAX_ENTRIES]
+    entries = [e for e in _parse_feed(feed_body) if net.site_of(e["link"]) == net.site_of(base_url)][:MAX_ENTRIES]
     logger.info("found feed %s with %d recent entr%s", feed_url, len(entries), "y" if len(entries) == 1 else "ies")
 
     results = []

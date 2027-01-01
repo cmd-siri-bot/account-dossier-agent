@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Entry point: python dossier.py "Company Name" [--refetch] [--include-unverified / --no-include-unverified]"""
+"""Entry point: python dossier.py "Company Name" [--domain example.com]"""
 
 import sys
 from pathlib import Path
@@ -13,4 +13,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from dossier_agent.cli import main  # noqa: E402
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
