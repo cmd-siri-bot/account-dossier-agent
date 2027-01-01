@@ -1,43 +1,17 @@
-# FILE-{NN} · {COMPANY NAME}
-`CLASSIFICATION: OPEN-SOURCE INTELLIGENCE` · `COMPILED: {RUN_DATE}` · `TEMPLATE v0.1`
-`SOURCES: {N} documents · {M} verified claims · precision-audited: {yes/no}`
+# FILE-{NN} · {COMPANY}
 
-> Snapshot notice: all facts current as of {RUN_DATE}. Every statement carries a
-> citation [Cn] resolving to a source URL in the References block.
+What each section holds. `renderer.py` is the source of truth; this is the reader's guide.
 
----
+| Section | Holds | Rule |
+|---|---|---|
+| 01 PROFILE | Checked firmographics, then front-page facts on the business, money and leadership | Each firmographic links to the page that proves it |
+| 02 RECENT DEVELOPMENTS | News, financial and leadership facts from the last 90 days, newest first | Undated facts never appear here |
+| 03 HIRING SIGNALS | Open roles, counted from the job board by code | Counts and titles only. What they mean belongs in 04 |
+| 04 LIKELY PRESSURES | Facts matched to the signals in `icp.yaml` | Inference is allowed, but each one names the facts it rests on and how they were matched |
+| 05 COMPETITIVE CONTEXT | Named competitors, tools and integrations | Says "limited public footprint" rather than pad |
+| 06 OPENING ANGLES | Up to three angles, with a persona and claim ids | The verified claims listed here are the only facts a draft may use |
+| 07 MORE FACTS | Every other claim | Nothing is hidden because it missed the front page |
+| REFERENCES | Each claim's quote, URL, tier and fetch date | |
+| AUDIT TRAIL | Claims dropped or in conflict, and pages not used, with reasons | |
 
-## 01 · PROFILE
-<!-- Feed: category=profile,product · status=verified · any tier -->
-<!-- 3–5 sentences: what they do, for whom, business model, size, HQ. No adjectives without a citation. -->
-
-## 02 · RECENT DEVELOPMENTS
-<!-- Feed: category=news_event,financial,leadership · as_of_date ≤ 90 days -->
-<!-- Rule: min 2 sources OR single Tier 1/2 source. Tier-3 single-source items appear flagged: "(single source)". -->
-<!-- 3–6 bullets, newest first, each dated. -->
-
-## 03 · HIRING SIGNALS
-<!-- Feed: category=hiring · Tier 1 (careers page) preferred -->
-<!-- Report counts and roles factually: "4 open AP roles as of {date}". Interpretation belongs in 04, not here. -->
-
-## 04 · LIKELY PRESSURES
-<!-- COMPUTED SECTION: claims × icp.yaml pain_map. -->
-<!-- Format per item: [Signal (cited)] → [Inferred pressure] · confidence: high/med/low -->
-<!-- This section may contain inference — but every inference must name the cited signal it rests on. -->
-
-## 05 · COMPETITIVE CONTEXT
-<!-- Feed: category=competitive,tech_stack · verified only -->
-<!-- What they use/mention today, named alternatives, switching-cost notes. Thin is fine; say "limited public footprint" rather than pad. -->
-
-## 06 · OPENING ANGLES
-<!-- COMPUTED SECTION: top 3 angles from pain_map matches, ranked by confidence × persona fit. -->
-<!-- Each angle: one sentence, names the persona it targets, lists the claim IDs it draws on. -->
-<!-- These claim IDs are the ONLY facts the outreach node may use. -->
-
----
-
-## REFERENCES
-<!-- [C1] statement → quote → URL → tier → fetched_at. Auto-generated from dossier_claims join. -->
-
-## AUDIT TRAIL
-<!-- Claims dropped or downgraded by the verifier, with reasons. Publishing failures is the credibility move. -->
+Claims that are not verified say why in italics.

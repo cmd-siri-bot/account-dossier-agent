@@ -1,257 +1,208 @@
-"""Renderer stage: fill dossier_template.md from stored claims.
+"""Render stage: the markdown dossier, built only from stored claims.
 
-With the verifier in place, `publishable_claims` (status IN verified/single_source)
-is the real default source. --include-unverified (default False once a verifier
-exists) can still widen that to include 'unverified' claims for debugging a run
-before the verifier has had a chance to run, or if verification looks too strict.
-
-Every section below is a real query over what's been collected so far, not a
-static stub — a thin-data company legitimately renders thin sections ("limited
-public footprint") rather than a fake "PENDING" placeholder now that the query
-mechanism exists. The only things Phase 1/2 genuinely cannot fill (no Tier 2/3
-fetching yet) are dated news/filings-driven facts, which is why 02 and 05 will
-often still come up empty for a company whose only sources are its own website.
+Every section is a query. A company with little to show gets short sections that say
+so. Nothing is written here that a claim does not already say, and the header reports
+counts, not a verdict on its own quality.
 """
 
 from __future__ import annotations
 
 import re
 import sqlite3
-from datetime import datetime
+from datetime import date
 from pathlib import Path
 
 from . import config, pressures
 
 RECENT_DAYS = 90
+QUOTE_CHARS = 400
+MAX_EVIDENCE = 4
+SECTION_LIMIT = 8  # front-page facts per section when nobody has picked them
+PROFILE_LABELS = {
+    "employees": "Employees", "hq_country": "HQ country", "funding_stage": "Funding stage",
+    "industry": "Industry", "ticker": "Ticker", "competes_with_us": "Sells a competing product",
+}
 
 
-def _fetch_claims(conn: sqlite3.Connection, account_id: int, include_unverified: bool) -> list[dict]:
-    if include_unverified:
-        statuses = ("verified", "single_source", "unverified")
-        placeholders = ",".join("?" for _ in statuses)
-        rows = conn.execute(
-            f"""
-            SELECT id, statement, category, confidence, status, as_of_date
-            FROM claims
-            WHERE account_id = ? AND status IN ({placeholders})
-            ORDER BY id
-            """,
-            (account_id, *statuses),
-        ).fetchall()
-    else:
-        rows = conn.execute(
-            "SELECT id, statement, category, confidence, status, as_of_date "
-            "FROM publishable_claims WHERE account_id = ? ORDER BY id",
-            (account_id,),
-        ).fetchall()
-
+def load_claims(conn: sqlite3.Connection, account_id: int, include_unverified: bool) -> list[dict]:
+    statuses = ["verified", "single_source"] + (["unverified"] if include_unverified else [])
+    rows = conn.execute(
+        f"SELECT id, statement, category, status, notes, as_of_date FROM claims WHERE account_id = ? "
+        f"AND status IN ({','.join('?' * len(statuses))}) ORDER BY id", (account_id, *statuses)).fetchall()
     claims = []
     for row in rows:
-        source_rows = conn.execute(
-            """
-            SELECT cs.evidence_quote, s.id AS source_id, s.url, s.tier, s.fetched_at, s.source_type
-            FROM claim_sources cs JOIN sources s ON s.id = cs.source_id
-            WHERE cs.claim_id = ?
-            ORDER BY s.id
-            """,
-            (row["id"],),
-        ).fetchall()
-        if not source_rows:
-            continue
-        claims.append({**dict(row), "sources": [dict(r) for r in source_rows]})
+        sources = conn.execute(
+            "SELECT cs.evidence_quote, s.url, s.tier, s.fetched_at FROM claim_sources cs "
+            "JOIN sources s ON s.id = cs.source_id WHERE cs.claim_id = ? ORDER BY s.tier, s.id", (row["id"],)).fetchall()
+        if sources:
+            claims.append({**dict(row), "sources": [dict(r) for r in sources]})
     return claims
 
 
-def _fetch_audit_trail(conn: sqlite3.Connection, account_id: int) -> list[dict]:
-    rows = conn.execute(
-        "SELECT statement, category, status, notes FROM claims "
-        "WHERE account_id = ? AND status IN ('dropped', 'conflicted') ORDER BY id",
-        (account_id,),
-    ).fetchall()
-    return [dict(r) for r in rows]
-
-
-def _is_recent(claim: dict, days: int = RECENT_DAYS) -> bool:
-    if not claim["as_of_date"]:
-        return False
+def _is_recent(claim: dict) -> bool:
     try:
-        d = datetime.strptime(claim["as_of_date"][:10], "%Y-%m-%d")
+        age = (date.today() - date.fromisoformat((claim["as_of_date"] or "")[:10])).days
     except ValueError:
         return False
-    return (datetime.now() - d).days <= days
+    return 0 <= age <= RECENT_DAYS
 
 
-def _render_bullets(claims: list[dict]) -> str:
+def _dated(claim: dict) -> str:
+    """" (2026-09-30)", or nothing when the sentence already says it.
+
+    A page that says "in 2021" comes back as 2021-01-01. Show the year, not a day nobody stated."""
+    day = claim["as_of_date"] or ""
+    if not day or day[:4] in claim["statement"]:
+        return ""
+    return f" ({day[:4] if day.endswith('-01-01') else day})"
+
+
+def _bullets(claims: list[dict], empty: str) -> str:
+    if not claims:
+        return f"_{empty}_"
     lines = []
     for c in claims:
-        date_suffix = f" (as of {c['as_of_date']})" if c["as_of_date"] else ""
-        lines.append(f"- {c['statement']}{date_suffix} [C{c['id']}]")
+        dated = _dated(c)
+        flag = "" if c["status"] == "verified" else f" _({c['notes'] or c['status']})_"
+        lines.append(f"- {c['statement']}{dated} [C{c['id']}]{flag}")
     return "\n".join(lines)
 
 
-def _render_pressures(matches: list[dict]) -> str:
+def _pressures(matches: list[dict]) -> str:
     if not matches:
-        return "_No pain-map signals detected in current claims — limited public footprint._"
-    lines = []
+        return "_No pain-map signal found in the evidence._"
+    groups: dict[str, list[dict]] = {}
     for m in matches:
-        lines.append(
-            f"- [{m['signal']}] (cited: {m['statement']} [C{m['claim_id']}]) "
-            f"→ {m['pressure']} · confidence: {m['confidence_level']}"
-        )
+        groups.setdefault(m["signal_id"], []).append(m)
+    lines = []
+    for group in groups.values():
+        top = group[0]
+        lines.append(f"- **{top['signal']}** → {top['pressure']} · confidence: {top['confidence_level']}")
+        lines += [f"  - {m['statement']} [C{m['claim_id']}] · matched by {m['matched_by']}" for m in group[:MAX_EVIDENCE]]
+        if len(group) > MAX_EVIDENCE:
+            lines.append("  - also " + ", ".join(f"C{m['claim_id']}" for m in group[MAX_EVIDENCE:]))
     return "\n".join(lines)
 
 
-def _render_opening_angles(angles: list[dict]) -> str:
+def _angles(angles: list[dict]) -> str:
     if not angles:
-        return "_No opening angles yet — limited public footprint._"
-    lines = []
-    for a in angles:
-        ids = ", ".join(f"C{i}" for i in sorted(set(a["claim_ids"])))
-        lines.append(f"- {a['angle']} — targets {a['persona']} — claims: [{ids}]")
-    return "\n".join(lines)
+        return "_No opening angle: nothing public points at a reason to call._"
+    return "\n".join(
+        f"- **{a['angle']}**, for the {a['persona']}. Rests on {', '.join(f'C{i}' for i in a['claim_ids'])}"
+        + ("." if a["verified_ids"] else ", none of it verified, so no message is drafted from it.")
+        for a in angles)
 
 
-def _render_audit_trail(rows: list[dict]) -> str:
-    if not rows:
-        return "_No claims dropped or downgraded this run._"
-    lines = []
-    for r in rows:
-        lines.append(
-            f"- [{r['category']}] {r['statement']} — status: {r['status']} — "
-            f"{r['notes'] or 'no reason recorded'}"
-        )
-    return "\n".join(lines)
+def _profile(conn: sqlite3.Connection, account_id: int) -> str:
+    rows = conn.execute("SELECT field, value, source_url FROM profile_facts WHERE account_id = ? ORDER BY field",
+                        (account_id,)).fetchall()
+    return "".join(f"- {PROFILE_LABELS.get(r['field'], r['field'])}: {r['value'].replace('_', ' ')} ([source]({r['source_url']}))\n"
+                   for r in rows)
 
 
-def _render_references(claims: list[dict]) -> str:
+def _audit(conn: sqlite3.Connection, account_id: int) -> str:
+    claims = conn.execute("SELECT statement, status, notes FROM claims WHERE account_id = ? "
+                          "AND status IN ('dropped', 'conflicted') ORDER BY id", (account_id,)).fetchall()
+    pages = conn.execute("SELECT url, rejected_reason FROM sources WHERE account_id = ? "
+                         "AND rejected_reason IS NOT NULL", (account_id,)).fetchall()
+    lines = [f"- {c['status']}: {c['statement']} ({c['notes']})" for c in claims]
+    lines += [f"- page not used: {p['url']} ({p['rejected_reason']})" for p in pages]
+    return "\n".join(lines) or "_Nothing was dropped._"
+
+
+def _references(claims: list[dict]) -> str:
     lines = []
     for c in claims:
-        src = c["sources"][0]
-        lines.append(
-            f"- [C{c['id']}] {c['statement']} — \"{src['evidence_quote']}\" "
-            f"— {src['url']} · tier {src['tier']} · fetched {src['fetched_at']}"
-        )
-    return "\n".join(lines)
+        lines.append(f"- [C{c['id']}] {c['statement']}")
+        for s in c["sources"]:
+            quote = re.sub(r"\s+", " ", s["evidence_quote"])
+            quote = quote if len(quote) <= QUOTE_CHARS else quote[:QUOTE_CHARS].rstrip() + "..."
+            lines.append(f"  - \"{quote}\" {s['url']} · tier {s['tier']} · fetched {s['fetched_at'][:10]}")
+    return "\n".join(lines) or "_No claims cited._"
 
 
-def _next_file_number(conn: sqlite3.Connection) -> str:
-    n = conn.execute("SELECT COUNT(*) AS n FROM dossiers").fetchone()["n"]
-    return f"FILE-{n + 1:02d}"
+def _link(conn: sqlite3.Connection, dossier_id: int, claim_ids, section: str) -> None:
+    conn.executemany("INSERT OR IGNORE INTO dossier_claims (dossier_id, claim_id, section) VALUES (?, ?, ?)",
+                     [(dossier_id, i, section) for i in claim_ids])
 
 
-def _store_dossier(conn: sqlite3.Connection, account_id: int, file_number: str, markdown: str) -> int:
-    cur = conn.execute(
-        "INSERT INTO dossiers (account_id, file_number, template_version, markdown) VALUES (?, ?, ?, ?)",
-        (account_id, file_number, config.TEMPLATE_VERSION, markdown),
-    )
-    conn.commit()
-    return cur.lastrowid
+def render_dossier(conn: sqlite3.Connection, account_id: int, company: str, matches: list[dict],
+                   include_unverified: bool = False, key_ids: set[int] | None = None) -> tuple[int, Path]:
+    """Writes out/FILE-NN-slug.md and returns (dossier id, path).
 
+    `key_ids` are the claims for the front page. The rest are listed under MORE FACTS."""
+    today = date.today().isoformat()
+    claims = load_claims(conn, account_id, include_unverified)
+    recent = sorted((c for c in claims if c["category"] in ("news_event", "financial", "leadership") and _is_recent(c)),
+                    key=lambda c: c["as_of_date"], reverse=True)
+    recent_ids = {c["id"] for c in recent}
+    of = lambda *cats: [c for c in claims if c["category"] in cats and c["id"] not in recent_ids]  # noqa: E731
+    sections = {
+        "profile": of("profile", "product", "financial", "leadership", "news_event", "risk_factor", "other"),
+        "recent_developments": recent, "hiring_signals": of("hiring"),
+        "competitive_context": of("competitive", "tech_stack"),
+    }
+    shown = set()
+    for name, items in sections.items():
+        sections[name] = [c for c in items if key_ids is None or c["id"] in key_ids][:None if key_ids else SECTION_LIMIT]
+        shown |= {c["id"] for c in sections[name]}
+    recent = sections["recent_developments"]
+    more = [c for c in claims if c["id"] not in shown]
+    angles = pressures.top_angles(matches)
+    n_sources = conn.execute("SELECT COUNT(*) FROM sources WHERE account_id = ? AND rejected_reason IS NULL",
+                             (account_id,)).fetchone()[0]
+    n_verified = sum(c["status"] == "verified" for c in claims)
+    number = f"FILE-{conn.execute('SELECT COUNT(*) FROM dossiers').fetchone()[0] + 1:02d}"
 
-def _link_dossier_claims(conn: sqlite3.Connection, dossier_id: int, claim_ids: list[int], section: str) -> None:
-    for claim_id in claim_ids:
-        conn.execute(
-            "INSERT OR IGNORE INTO dossier_claims (dossier_id, claim_id, section) VALUES (?, ?, ?)",
-            (dossier_id, claim_id, section),
-        )
-    conn.commit()
+    markdown = f"""# {number} · {company}
+`OPEN-SOURCE INTELLIGENCE` · `COMPILED: {today}` · `TEMPLATE v{config.TEMPLATE_VERSION}`
+`{n_sources} sources · {n_verified} verified claims · {len(claims) - n_verified} flagged`
 
+> Facts are as of {today}. Each statement carries a citation [Cn] that resolves to a
+> quote and a URL under References. Flagged claims say why in italics.
 
-def render_dossier(
-    conn: sqlite3.Connection,
-    account_id: int,
-    company_name: str,
-    include_unverified: bool = False,
-) -> Path:
-    run_date = datetime.now().strftime("%Y-%m-%d")
-    claims = _fetch_claims(conn, account_id, include_unverified)
-    claims_by_id = {c["id"]: c for c in claims}
+---
 
-    profile_claims = [c for c in claims if c["category"] in ("profile", "product")]
-    recent_claims = sorted(
-        (c for c in claims if c["category"] in ("news_event", "financial", "leadership") and _is_recent(c)),
-        key=lambda c: c["as_of_date"],
-        reverse=True,
-    )
-    hiring_claims = [c for c in claims if c["category"] == "hiring"]
-    competitive_claims = [c for c in claims if c["category"] in ("competitive", "tech_stack")]
+## 01 · PROFILE
+{_profile(conn, account_id)}{_bullets(sections['profile'], "No profile claims found.")}
 
-    # Pressures/angles are always scored off verified/single_source claims regardless
-    # of --include-unverified — a computed inference section shouldn't be built on
-    # claims the verifier hasn't blessed yet.
-    pressure_matches = pressures.match_pressures(conn, account_id)
-    opening_angles = pressures.top_angles(pressure_matches)
+## 02 · RECENT DEVELOPMENTS
+{_bullets(recent, f"Nothing dated in the last {RECENT_DAYS} days.")}
 
-    audit_rows = _fetch_audit_trail(conn, account_id)
+## 03 · HIRING SIGNALS
+{_bullets(sections['hiring_signals'], "No hiring claims found.")}
 
-    cited_ids: set[int] = set()
-    for group in (profile_claims, recent_claims, hiring_claims, competitive_claims):
-        cited_ids.update(c["id"] for c in group)
-    cited_ids.update(m["claim_id"] for m in pressure_matches)
-    cited_claims = [claims_by_id[i] for i in sorted(cited_ids) if i in claims_by_id]
+## 04 · LIKELY PRESSURES
+{_pressures(matches)}
 
-    source_count = conn.execute(
-        "SELECT COUNT(*) AS n FROM sources WHERE account_id = ?", (account_id,)
-    ).fetchone()["n"]
+## 05 · COMPETITIVE CONTEXT
+{_bullets(sections['competitive_context'], "Limited public footprint on tooling and competitors.")}
 
-    file_number = _next_file_number(conn)
-    claims_desc = "incl. unverified" if include_unverified else "verified/single-source only"
+## 06 · OPENING ANGLES
+{_angles(angles)}
 
-    lines = [
-        f"# {file_number} · {company_name}",
-        f"`CLASSIFICATION: OPEN-SOURCE INTELLIGENCE` · `COMPILED: {run_date}` · `TEMPLATE v{config.TEMPLATE_VERSION}`",
-        f"`SOURCES: {source_count} documents · {len(claims)} claims ({claims_desc}) · precision-audited: yes`",
-        "",
-        f"> Snapshot notice: all facts current as of {run_date}. Every statement carries a",
-        "> citation [Cn] resolving to a source URL in the References block.",
-        "",
-        "---",
-        "",
-        "## 01 · PROFILE",
-        _render_bullets(profile_claims) if profile_claims else "_No profile/product claims extracted yet._",
-        "",
-        "## 02 · RECENT DEVELOPMENTS",
-        _render_bullets(recent_claims) if recent_claims else
-        f"_No claims dated within the last {RECENT_DAYS} days — no Tier 2/3 (filings/news) sources fetched yet._",
-        "",
-        "## 03 · HIRING SIGNALS",
-        _render_bullets(hiring_claims) if hiring_claims else "_No hiring claims extracted yet._",
-        "",
-        "## 04 · LIKELY PRESSURES",
-        _render_pressures(pressure_matches),
-        "",
-        "## 05 · COMPETITIVE CONTEXT",
-        _render_bullets(competitive_claims) if competitive_claims else "_Limited public footprint on tooling/competitors so far._",
-        "",
-        "## 06 · OPENING ANGLES",
-        _render_opening_angles(opening_angles),
-        "",
-        "---",
-        "",
-        "## REFERENCES",
-        _render_references(cited_claims) if cited_claims else "_No claims cited yet._",
-        "",
-        "## AUDIT TRAIL",
-        _render_audit_trail(audit_rows),
-        "",
-    ]
-    markdown = "\n".join(lines)
+## 07 · MORE FACTS
+{_bullets(more, "Nothing further.")}
 
+---
+
+## REFERENCES
+{_references(claims)}
+
+## AUDIT TRAIL
+{_audit(conn, account_id)}
+"""
     config.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    slug = re.sub(r"[^a-z0-9]+", "-", company_name.lower()).strip("-")
-    out_path = config.OUT_DIR / f"{file_number}-{slug}.md"
-    out_path.write_text(markdown, encoding="utf-8")
+    slug = re.sub(r"[^a-z0-9]+", "-", company.lower()).strip("-")
+    path = config.OUT_DIR / f"{number}-{slug}.md"
+    path.write_text(markdown, encoding="utf-8")
 
-    dossier_id = _store_dossier(conn, account_id, file_number, markdown)
-    _link_dossier_claims(conn, dossier_id, [c["id"] for c in profile_claims], "profile")
-    _link_dossier_claims(conn, dossier_id, [c["id"] for c in recent_claims], "recent_developments")
-    _link_dossier_claims(conn, dossier_id, [c["id"] for c in hiring_claims], "hiring_signals")
-    _link_dossier_claims(conn, dossier_id, [c["id"] for c in competitive_claims], "competitive_context")
-    _link_dossier_claims(conn, dossier_id, [m["claim_id"] for m in pressure_matches], "likely_pressures")
-    _link_dossier_claims(
-        conn, dossier_id,
-        [cid for a in opening_angles for cid in a["claim_ids"]],
-        "opening_angles",
-    )
-
-    return out_path
+    dossier_id = conn.execute(
+        "INSERT INTO dossiers (account_id, file_number, template_version, markdown) VALUES (?, ?, ?, ?)",
+        (account_id, number, config.TEMPLATE_VERSION, markdown)).lastrowid
+    for section in ("profile", "recent_developments", "hiring_signals", "competitive_context"):
+        _link(conn, dossier_id, [c["id"] for c in sections[section]], section)
+    _link(conn, dossier_id, [m["claim_id"] for m in matches], "likely_pressures")
+    _link(conn, dossier_id, [i for a in angles for i in a["claim_ids"]], "opening_angles")
+    conn.commit()
+    return dossier_id, path

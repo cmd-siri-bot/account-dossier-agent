@@ -186,7 +186,7 @@ export default function Landing() {
             <span className="ad-badge">SQLite</span>
             <span className="ad-badge">SEC EDGAR</span>
             <span className="ad-badge">GDELT</span>
-            <span className="ad-badge">Zero-key data sources</span>
+            <span className="ad-badge">Claude 5.5 / 5.6</span>
           </div>
         </header>
 
@@ -195,18 +195,18 @@ export default function Landing() {
           <div className="ad-pipeline">
             <div className="ad-stage">
               <div className="ad-n">01</div>
-              <h3>Scout</h3>
-              <p>Fetches the site, blog RSS, job board, SEC filings, and news — robots.txt-respecting, rate-limited, self-healing cache.</p>
+              <h3>Research</h3>
+              <p>An agent searches the web for good sources on any company. Our own client downloads each one again, alongside the site, job board and SEC filings.</p>
             </div>
             <div className="ad-stage">
               <div className="ad-n">02</div>
               <h3>Extract</h3>
-              <p>One LLM call per source. Every claim needs a verbatim quote — no exact substring match, no claim.</p>
+              <p>Reads each page once. Every claim needs a quote that is on the page word for word, with the claim's numbers in it.</p>
             </div>
             <div className="ad-stage">
               <div className="ad-n">03</div>
               <h3>Verify</h3>
-              <p>Corroborated by 2+ sources or one Tier‑1/2 source → verified. One Tier‑3 source → flagged, not trusted blindly.</p>
+              <p>The company, a regulator or two independent sites: verified. One news site: flagged. Figures that disagree: marked as a conflict.</p>
             </div>
             <div className="ad-stage">
               <div className="ad-n">04</div>
@@ -216,13 +216,13 @@ export default function Landing() {
             <div className="ad-stage">
               <div className="ad-n">05</div>
               <h3>Outreach</h3>
-              <p>Drafts email/LinkedIn copy that can only cite claims the dossier already verified — checked deterministically.</p>
+              <p>Drafts email/LinkedIn copy that can only cite claims the dossier already verified — checked by code, then by a second model. If it fails twice, no one sees it.</p>
             </div>
           </div>
         </section>
 
         <section>
-          <h2>Data sources — all free, none need an API key</h2>
+          <h2>Data sources</h2>
           <div className="ad-grid2">
             <div className="ad-card">
               <span className="ad-tier">tier 1</span>
@@ -237,12 +237,12 @@ export default function Landing() {
             <div className="ad-card">
               <span className="ad-tier">tier 2</span>
               <h3>SEC EDGAR filings</h3>
-              <p>Looks up the company's CIK and pulls its most recent filings, prioritizing short current reports (8-K/6-K) over giant annual reports so the LLM sees dense signal, not boilerplate.</p>
+              <p>Looks up the company's CIK and pulls its most recent filings, one annual and up to four current reports. Used only if a filing names the company's own domain, so a namesake's filings never slip in.</p>
             </div>
             <div className="ad-card">
               <span className="ad-tier">tier 3</span>
-              <h3>GDELT news search</h3>
-              <p>Queries the open GDELT news index for recent coverage. Lowest-trust tier by design — a single news hit is flagged, never silently treated as verified fact.</p>
+              <h3>Web and news</h3>
+              <p>Pages the research agent finds, or the open GDELT news index when it is off. Lowest-trust tier by design — a single news hit is flagged, never silently treated as verified fact.</p>
             </div>
           </div>
         </section>
@@ -254,7 +254,7 @@ export default function Landing() {
               <span className="ad-mark">01</span>
               <div>
                 <h3>Evidence over inference</h3>
-                <p>Every claim carries a verbatim quote from its source, checked programmatically. If the model can't quote it exactly, the claim is rejected — printed, not hidden.</p>
+                <p>Every claim carries a verbatim quote from its source, checked by code. If the quote is not on the page, the claim is rejected and logged.</p>
               </div>
             </div>
             <div className="ad-principle">
@@ -268,14 +268,14 @@ export default function Landing() {
               <span className="ad-mark">03</span>
               <div>
                 <h3>Deterministic where it counts</h3>
-                <p>Quote matching, citation checking, and pain-signal matching are plain code, not another LLM call asked to grade its own homework.</p>
+                <p>Quotes, numbers, citations, conflicts and trust levels are decided by plain code. A model may fail a draft, but it can never rescue one.</p>
               </div>
             </div>
             <div className="ad-principle">
               <span className="ad-mark">04</span>
               <div>
-                <h3>Self-healing cache</h3>
-                <p>If extraction crashes mid-run after a source is already fetched, the next run notices nothing was actually mined from it and retries — instead of silently treating it as done forever.</p>
+                <h3>Cheap to run again</h3>
+                <p>A page is read again only if its text, the prompt or the model changed. A page that failed is retried. Every run has a spending ceiling.</p>
               </div>
             </div>
           </div>
@@ -285,14 +285,14 @@ export default function Landing() {
           <h2>What outreach is allowed to say</h2>
           <div className="ad-quote">
             <span className="ad-cmt"># Facts you may cite:</span>{"\n"}
-            [C93] Acme Retail is hiring 2 AP clerks to join its finance team.{"\n\n"}
+            [C42] The company has 9 open Business Operations roles: Accounts Payable Manager (1), ...{"\n\n"}
             <span className="ad-cmt"># Draft:</span>{"\n"}
-            "Hi AP Manager, I came across that Acme Retail is hiring{"\n"}
-            2 AP clerks to join its finance team <span className="ad-cite">[C93]</span>. We help finance{"\n"}
-            teams scale without scaling headcount by automating the{"\n"}
-            full accounts-payable cycle. Would you like to learn more?"{"\n\n"}
+            "You have 9 open Business Operations roles, including an{"\n"}
+            Accounts Payable Manager <span className="ad-cite">[C42]</span>. Teams in that spot often hand{"\n"}
+            a new AP lead a backlog instead of a system. [...] Is how{"\n"}
+            payables will run still an open question?"{"\n\n"}
             <span className="ad-cmt"># Checker:</span> passed — every citation resolves to an{"\n"}
-            allowed claim, no uncited sentence contains a number, $, or %.
+            allowed claim, and nothing about the prospect is said without one.
           </div>
         </section>
 
@@ -311,7 +311,7 @@ export default function Landing() {
         </section>
 
         <footer>
-          <p>account-dossier-agent — a fixed, auditable pipeline: plain function calls, no agent framework, every output traceable to a source.</p>
+          <p>account-dossier-agent — the model finds, code decides. Plain function calls, no agent framework, every fact traceable to a source.</p>
         </footer>
       </div>
     </div>

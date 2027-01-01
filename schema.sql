@@ -1,5 +1,5 @@
 -- account-dossier-agent · schema.sql
--- Dialect: SQLite (swap AUTOINCREMENT/PRAGMA notes for Postgres later if needed)
+-- Dialect: SQLite. Databases created by v0.1 are upgraded in place by db.py.
 -- Core idea: every fact in a dossier is a CLAIM with provenance.
 -- Extractors write claims → verifier mutates status/confidence →
 -- dossier renders from surviving claims → outreach checker validates against them.
@@ -34,6 +34,9 @@ CREATE TABLE sources (
     http_status  INTEGER,
     content_hash TEXT,                                  -- sha256 of raw_text → skip re-extraction if unchanged
     raw_text     TEXT,                                  -- cleaned text, not HTML
+    published_date  TEXT,                               -- feed, filing or article date
+    extraction_key  TEXT,                               -- hash of text + prompt + model that produced the claims
+    rejected_reason TEXT,                               -- set when the page turned out not to be about this company
     UNIQUE (account_id, url)
 );
 
@@ -50,8 +53,8 @@ CREATE TABLE claims (
     confidence    REAL NOT NULL CHECK (confidence BETWEEN 0 AND 1),
     status        TEXT NOT NULL DEFAULT 'unverified' CHECK (status IN
                     ('unverified',       -- fresh from an extractor
-                     'verified',         -- corroborated by 2+ sources OR single Tier 1/2 source
-                     'single_source',    -- kept but flagged: one Tier 3 source only
+                     'verified',         -- stated by 2+ independent sites OR one Tier 1/2 source
+                     'single_source',    -- kept but flagged: one Tier 3 source, or an inference
                      'conflicted',       -- sources disagree; excluded from dossier body
                      'dropped')),        -- verifier rejected it
     as_of_date    TEXT,                                 -- when the fact was true (news date, filing period)
@@ -66,6 +69,19 @@ CREATE TABLE claim_sources (
     source_id      INTEGER NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
     evidence_quote TEXT NOT NULL,
     PRIMARY KEY (claim_id, source_id)
+);
+
+-- ---------------------------------------------------------------
+-- Profile: one checked value per field, for anything that scores on it
+-- ---------------------------------------------------------------
+CREATE TABLE profile_facts (
+    account_id     INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    field          TEXT NOT NULL,                       -- employees, hq_country, funding_stage, industry, ...
+    value          TEXT NOT NULL,
+    source_url     TEXT NOT NULL,
+    evidence_quote TEXT NOT NULL,
+    checked_at     TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (account_id, field)
 );
 
 -- ---------------------------------------------------------------
@@ -97,7 +113,7 @@ CREATE TABLE dossier_claims (
 CREATE TABLE outreach_drafts (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,
     dossier_id     INTEGER NOT NULL REFERENCES dossiers(id) ON DELETE CASCADE,
-    channel        TEXT NOT NULL CHECK (channel IN ('email','linkedin')),
+    channel        TEXT NOT NULL CHECK (channel IN ('email','linkedin','reply')),
     variant        INTEGER NOT NULL DEFAULT 1,
     body           TEXT NOT NULL,
     checker_passed INTEGER NOT NULL DEFAULT 0,          -- 0/1: did every sentence trace to a claim?

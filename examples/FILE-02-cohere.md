@@ -1,0 +1,381 @@
+# FILE-02 · Cohere
+`OPEN-SOURCE INTELLIGENCE` · `COMPILED: 2027-01-01` · `TEMPLATE v1.0`
+`11 sources · 69 verified claims · 39 flagged`
+
+> Facts are as of 2027-01-01. Each statement carries a citation [Cn] that resolves to a
+> quote and a URL under References. Flagged claims say why in italics.
+
+---
+
+## 01 · PROFILE
+- Sells a competing product: no ([source](https://cohere.com/careers))
+- Employees: more than 450 ([source](https://en.wikipedia.org/wiki/Cohere))
+- Funding stage: series d plus ([source](https://cohere.com/about))
+- HQ country: CA ([source](https://en.wikipedia.org/wiki/Cohere))
+- Industry: software saas ([source](https://cohere.com/careers))
+- Cohere was founded in 2019 in Toronto. [C9]
+- Cohere raised nearly $1 billion across four major funding rounds (Series A through D) between 2021 and 2024. [C10]
+- Cohere has offices in Toronto, London, Berlin, Paris, Montreal, Ottawa, New York, Seoul, Prague and San Francisco. [C13]
+- Cohere's executive team includes Jaya Baloo as Chief Information Security Officer. [C18]
+- Cohere and Aleph Alpha signed a definitive business combination agreement, which remains subject to final regulatory approvals. (2026-09-16) [C58]
+- Cohere plans to be dual-headquartered in Berlin and Toronto, with Aleph Alpha's Heidelberg office kept as a research center. (2026-09-16) [C60]
+- Ilhan Scheer, currently Co-CEO of Aleph Alpha, will become Chief Operating Officer of Cohere effective upon deal close. (2026-09-16) [C61]
+- Samuel Weinbach will become Chief Research Officer of Cohere, contingent on completion of the transaction. (2026-09-16) [C62]
+- Schwarz Group companies intend to back Cohere's upcoming Series E funding as lead investor with a $600M (€500M) structured financing commitment. (2026-04-24) [C66]
+- Cohere has raised about $1.6bn in funding. (2026-09-16) [C75] _(one news source only)_
+- Cohere's investors include Nvidia, AMD Ventures, Salesforce Ventures, Oracle and Cisco. (2026-09-16) [C76] _(one news source only)_
+- OpenText and Cohere announced a partnership under which OpenText will add Cohere's North agent platform and models to its Aviator AI agents. (2026-09-16) [C81] _(one news source only)_
+- Cohere Inc. is a Canadian multinational technology company focused on artificial intelligence that specializes in large language models and AI products for regulated industries. [C92] _(one news source only)_
+- Cohere reported revenue of $240 million in February 2026, according to CNBC. [C94] _(one news source only)_
+- Cohere's annualized revenue reached $150 million in October 2025. [C95] _(one news source only)_
+- Cohere hired Francois Chadwick as its first Chief Financial Officer in August 2025. [C98] _(one news source only)_
+- The Cohere platform is available through an API as a managed service and through platforms such as Amazon SageMaker and Google's Vertex AI. [C101] _(one news source only)_
+- In July 2025, Cohere announced a partnership with Bell Canada to provide AI services to government and enterprise customers. [C104] _(one news source only)_
+- Cohere has more than 450 employees as of 2025. [C107] _(one news source only)_
+
+## 02 · RECENT DEVELOPMENTS
+_Nothing dated in the last 90 days._
+
+## 03 · HIRING SIGNALS
+- The company has 9 open Business Operations roles: Accounts Payable Manager (1), Analyst Relations Manager (1), Counsel, Commercial Technology (1), Direct Strategic Sourcing Lead (1), Financial Reporting Manager (1), Manager, Corporate Accounting (1), RevOps Deal Desk Analyst (1), Senior Counsel, Product and Technology (1), and 1 other title. [C42]
+- The company has 23 open Engineering & Infra roles: Forward Deployed Engineer, Agentic Platform (2), Engineering Manager, AI Products (1), Engineering Manager, FDE Agentic Platform (1), Forward Deployed Engineer, Agentic Platform (Europe) (1), Forward Deployed Engineer, Agentic Platform (Korea) (1), Forward Deployed Engineer, Agentic Platform (UK Public Sector) (1), Forward Deployed Engineer, Agentic Platform Japan (1), Forward Deployed Engineer, Inference (1), and 14 other titles. [C49]
+- The company has 43 open Revenue roles: Business Development Representative (2), Account Executive (1), Account Executive Japan (1), Account Executive Korea (1), Account Executive, META (1), Account Executive, SLED (West) (1), Adoption Specialist - Infrastructure & Agentic (1), Business Development Representative Japan (1), and 34 other titles. [C55]
+- The combined Cohere will increase its employee headcount to more than 1,000 across Canada and Europe once the transaction closes. (2026-09-16) [C59]
+
+## 04 · LIKELY PRESSURES
+- **Hiring someone to run accounts payable** → Payables is being built out or handed over, so how it runs is an open question · confidence: high
+  - The company has 1 open "Accounts Payable Manager" role. [C43] · matched by pattern
+  - The company has 9 open Business Operations roles: Accounts Payable Manager (1), Analyst Relations Manager (1), Counsel, Commercial Technology (1), Direct Strategic Sourcing Lead (1), Financial Reporting Manager (1), Manager, Corporate Accounting (1), RevOps Deal Desk Analyst (1), Senior Counsel, Product and Technology (1), and 1 other title. [C42] · matched by meaning
+- **Headcount growing more than 30% a year, or a major funding round in the last year** → Spend and supplier count scaling faster than finance processes · confidence: high
+  - Schwarz Group companies intend to back Cohere's upcoming Series E funding as lead investor with a $600M (€500M) structured financing commitment. [C66] · matched by pattern
+  - Cohere has raised about $1.6bn in funding. [C75] · matched by pattern
+  - In April 2026, Schwarz Group stated its intent to back Cohere's upcoming Series E round as lead investor with a $600 million commitment. [C90] · matched by pattern
+  - In 2025, Cohere raised US$500 million in a funding round led by Radical Ventures and Inovia Capital at a valuation of US$6.8 billion. [C97] · matched by pattern
+- **International expansion: new offices, entities, or countries announced** → Cross-border payments, tax forms, and multi-entity AP · confidence: med
+  - Cohere plans to be dual-headquartered in Berlin and Toronto, with Aleph Alpha's Heidelberg office kept as a research center. [C60] · matched by meaning
+  - Cohere plans to keep Aleph Alpha's Heidelberg office as a research center. [C87] · matched by meaning
+
+## 05 · COMPETITIVE CONTEXT
+- Cohere's generative AI technology is embedded into several Oracle products, and its chat capabilities are embedded into Salesforce products. [C100] _(one news source only)_
+
+## 06 · OPENING ANGLES
+- **Give the new AP lead a system instead of a backlog**, for the VP Finance / Controller. Rests on C43, C42.
+- **Fix it at this size, before it compounds**, for the CFO. Rests on C66, C75, C90, C97.
+- **Global payouts and tax compliance without an in-house ops team**, for the CFO. Rests on C60, C87.
+
+## 07 · MORE FACTS
+- Cohere offers North, an enterprise-ready agentic AI platform that enterprises can control and deploy on their own terms. [C1]
+- Cohere offers Model Vault, a dedicated model inference platform providing fully-isolated inference with end-to-end encryption. [C2]
+- Cohere offers North Code, a sovereign AI coding platform for software development that can run on any model a company chooses. [C3]
+- Cohere serves financial services customers with AI for back-office automation, customer service operations, and investment team support. [C4]
+- Cohere targets public sector customers with AI for workflow automation, constituent answers, and emergency intelligence. [C5]
+- Cohere and Aleph Alpha completed a business combination, creating a global sovereign AI company. [C6]
+- Cohere Expands Its Sovereign AI Platform with AISLE and cubic, according to a recent Cohere blog headline. [C7]
+- Cohere offers Command, Transcribe, Embed, Rerank, and Parse models alongside its platform products. [C8] _(inferred from the source, not stated in it)_
+- Cohere launched Cohere Labs in 2022 as its open science initiative for solving complex machine learning problems. [C11]
+- Cohere launched North in 2025 as its turnkey AI platform for workplace productivity. [C12]
+- Cohere Labs has more than 4,500 community members and has published over 100 research papers. [C14]
+- Cohere offers North Code, an enterprise AI coding platform. [C15]
+- Cohere offers Private Deployments that run on-prem or in isolated VPCs. [C16]
+- Cohere's leadership team includes François Chadwick as Chief Financial Officer. [C17]
+- Cohere offers North, an enterprise-ready AI workspace for business with agents, automations, and document generation. [C19]
+- Cohere offers Compass, an intelligent enterprise search system that is grounded in enterprise data. [C20]
+- Cohere's Command model supports 23 languages for global communication and discovery. [C21]
+- Cohere's Transcribe speech recognition model supports 14 languages. [C22]
+- Cohere offers North Code, an enterprise AI coding platform it describes as sovereign AI coding for the enterprise. [C23]
+- Cohere's Parse document vision model is built for high-volume workloads at low cost. [C24]
+- Cohere offers customization that trains its models on a customer's proprietary data. [C25]
+- Cohere offers Model Vault, a dedicated, fully managed platform for running Cohere's latest models alongside leading open-weight models. [C26]
+- Cohere prices Model Vault based on the GPUs each model runs on and the number of replicas. [C27]
+- Cohere offers private deployment of all its products and bespoke model customization for enterprise customers. [C28]
+- Cohere's Model Vault promotional hourly price for an L4 24GB GPU is $1.00 through March 31, 2027. [C29] _(the date comes from elsewhere on the page, not from the quote)_
+- Cohere charges production API calls on a pay-as-you-go basis, with bills issued at the end of each calendar month or when outstanding balances reach $250. [C30]
+- Cohere's Command model is priced at $1.00 per 1M input tokens and $2.00 per 1M output tokens for existing customers. [C31]
+- Cohere offers Compass, an intelligent search and discovery system that surfaces insights from across a business. [C32]
+- Cohere provides free Trial API keys that are rate limited and not permitted for production or commercial use. [C33]
+- Cohere offers a $2,000 annual allowance for learning and education to its employees. [C34]
+- Cohere has offices in Toronto, Berlin, London, Paris, Prague, New York, San Francisco, Montreal, Ottawa, and Seoul. [C35]
+- Cohere has contributed 125+ research papers to the field of AI research. [C36]
+- Cohere builds frontier foundation models and enterprise AI solutions that help teams do more without giving up control. [C37]
+- Cohere offers North Code, a sovereign AI coding platform for the enterprise. [C38]
+- Cohere operates as a globally dispersed company with a remote-friendly work culture. [C39]
+- Cohere has a Cohere Labs research lab and an Open Science Community. [C40]
+- Cohere provides six weeks of paid vacation and six months of fully paid parental leave to employees. [C41]
+- The company has 1 open "Accounts Payable Manager" role. [C43]
+- The company has 1 open "Financial Reporting Manager" role. [C44]
+- The company has 1 open "Manager, Corporate Accounting" role. [C45]
+- The company has 1 open "RevOps Deal Desk Analyst" role. [C46]
+- The company has 2 open Data & Analytics roles: Senior Staff Data Engineer (1), Staff Software Engineer, Agentic Analytics (1). [C47]
+- The company has 4 open Data Quality (Contract) roles: Data Annotation Specialist - German Writer/Translator (1), Data Annotation Specialist, Engineering (civil, mechanical, electrical, chemical) (1), Data Annotation Specialist, Generalist (1), Data Annotation Specialist, Safety (1). [C48]
+- The company has 3 open Government & Public Policy roles: Government Affairs Lead - Middle East (UAE or Saudi Arabia based) (1), Government Affairs Lead – Germany (Berlin‑Based) (1), Manager, Government Affairs & Public Policy - Japan (1). [C50]
+- The company has 9 open Marketing roles: Enterprise B2B Communications Manager (1), Field Marketing Manager, APAC (1), PR & Communications Manager - Germany (1), Performance Marketing Manager, PLG (1), Product & Technology Communications Manager (1), Senior Associate, Corporate Affairs Events (1), Senior Field Marketing Manager, EMEA & UK (1), Senior Specialist, Developer Marketing (1), and 1 other title. [C51]
+- The company has 21 open Modeling roles: AI Engineer - Cybersecurity (1), Member of Technical Staff - Post-Training (Reinforcement Learning & Generalization) (1), Member of Technical Staff - Post-training (Data Infrastructure) (1), Member of Technical Staff - RL Environments (1), Member of Technical Staff - Sovereign AI (1), Member of Technical Staff, Agent Code (1), Member of Technical Staff, Agentic Environments (1), Member of Technical Staff, Integration/RL Team (Research Engineer) (1), and 13 other titles. [C52]
+- The company has 8 open People Operations roles: HR Business Partner (1), Lead Tech Compensation Business Partner (1), People Operations Generalist (1), Senior Internal Events Manager (1), Talent Acquisition Programs and Data Partner (1), Talent Attraction & Experience Lead (Contract) (1), Talent Partner, G&A (1), Talent Partner, Modeling (1). [C53]
+- The company has 13 open Product & Design roles: Manager of Technical Writing (1), Product Manager, Agent Harness & Modelling (1), Product Manager, Inference Platform (1), Public Sector Delivery Analyst (1), Senior Technical Program Manager, GPU Infrastructure & Capacity Management (1), Staff Technical Program Manager, Machine Learning (1), Technical Program Manager, AI Delivery (1), Technical Program Manager, AI Delivery (Dammam) (1), and 5 other titles. [C54]
+- The company has 1 open "Senior Account Executive - Financial Services, UK&I" role. [C56]
+- The company has 4 open Security roles: Member of Technical Staff, Security (1), Product Security Engineer, North Security (1), Senior Security Operations Engineer (1), Software Engineer, Security (1). [C57]
+- Cohere plans to deliver sovereign AI on STACKIT, the sovereign cloud service of Schwarz Digits, through its partnership with the Schwarz Group companies. (2026-09-16) [C63]
+- Cohere and Aleph Alpha announced plans to join forces to provide an independent, enterprise-grade sovereign AI alternative. (2026-04-24) [C64]
+- The Cohere and Aleph Alpha combination is a planned deal and not yet completed as of this announcement. (2026-04-24) [C65] _(inferred from the source, not stated in it)_
+- Cohere plans to deliver a sovereign AI offering for highly-regulated sectors including public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare. (2026-04-24) [C67]
+- Cohere plans to deploy its sovereign offering on STACKIT, the cloud service of Schwarz Group, with the combined entity partnering with Schwarz Group companies. (2026-04-24) [C68]
+- Cohere's CEO says the partnership accelerates Cohere's global expansion and its mission to deliver sovereign AI to nations around the world. (2026-04-24) [C69]
+- Cohere's leadership states the company will give enterprises and governments across Canada, Europe, and the world secure AI implementation with data remaining under their control. (2026-04-24) [C70]
+- Cohere's Co-Founder and CEO Aidan Gomez is quoted in the announcement. (2026-04-24) [C71]
+- Cohere and Aleph Alpha signed a definitive agreement to combine, announced on 16 September 2026. [C72] _(one news source only)_
+- The combined company will operate as Cohere with headquarters in Berlin and Toronto and more than 1,000 staff, subject to final regulatory approval. (2026-09-16) [C73] _(one news source only)_
+- Cohere expects the Aleph Alpha combination to close later in 2026. [C74] _(one news source only)_
+- Ilhan Scheer, Aleph Alpha's co-chief executive, will become Cohere's chief operating officer once the deal closes. (2026-09-16) [C77] _(one news source only)_
+- Samuel Weinbach will become Cohere's chief research officer once the deal closes. (2026-09-16) [C78]
+- Cohere plans to offer AI that meets the sovereignty requirements of both Canada and Germany and will be the first foundation model developer based on both sides of the Atlantic. (2026-09-16) [C79] _(one news source only)_
+- Cohere plans to expand its work with Schwarz Group to deliver sovereign AI on STACKIT, the cloud service of Schwarz Digits. (2026-09-16) [C80] _(one news source only)_
+- OpenText expects the joint Cohere product targeting governments and regulated industries to reach customers in early 2027. (2026-09-16) [C82] _(one news source only)_
+- Cohere and Aleph Alpha announced on September 16, 2026 that they have signed a definitive business combination agreement. [C83] _(one news source only)_
+- The combined Cohere company will be dual-headquartered in Berlin and Toronto. (2026-09-16) [C84] _(one news source only)_
+- The Cohere and Aleph Alpha combination is subject to final regulatory approvals and is expected to close later in 2026. [C85] _(one news source only)_
+- The transaction is expected to increase Cohere's employee headcount to more than 1,000 across both continents. (2026-09-16) [C86] _(one news source only)_
+- Cohere plans to keep Aleph Alpha's Heidelberg office as a research center. (2026-09-16) [C87] _(one news source only)_
+- Ilhan Scheer will become Chief Operating Officer of Cohere upon deal close. (2026-09-16) [C88] _(one news source only)_
+- Cohere plans to deliver sovereign AI on STACKIT, the sovereign cloud service of Schwarz Digits, as its technical backbone. (2026-09-16) [C89] _(one news source only)_
+- In April 2026, Schwarz Group stated its intent to back Cohere's upcoming Series E round as lead investor with a $600 million commitment. [C90] _(one news source only)_
+- Cohere plans to serve governments and regulated industries with sovereign AI, naming the public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare. (2026-04-24) [C91] _(one news source only)_
+- Cohere is headquartered in Toronto, with offices in Montreal, New York City, San Francisco, London, Paris, and Seoul. [C93] _(one news source only)_
+- In September 2025, Cohere raised an additional $100 million in a second funding round at a valuation of approximately $7 billion. [C96] _(one news source only)_
+- In 2025, Cohere raised US$500 million in a funding round led by Radical Ventures and Inovia Capital at a valuation of US$6.8 billion. [C97] _(one news source only)_
+- Cohere agreed to a definitive merger agreement with Aleph Alpha in September 2026, with the combined company operating under the Cohere name with headquarters in Toronto and Berlin. [C99] _(one news source only)_
+- In February 2025, a consortium of 14 publishing companies sued Cohere for copyright infringement. [C102] _(one news source only)_
+- Cohere's North platform was among the AI offerings integrated into the launch of SAP's European AI Cloud in November 2025. [C103] _(one news source only)_
+- Cohere acquired Ottogrid, a Vancouver-based market research platform provider, in May 2025. [C105] _(one news source only)_
+- Cohere received $240 million in public funding from the Canadian government in December 2024 to support a domestic AI data center. [C106] _(one news source only)_
+- Cohere's Aleph Alpha deal was reported to make the combined companies worth $20 billion, according to an anonymous individual cited by the New York Times. (2026-04-24) [C108] _(one news source only)_
+
+---
+
+## REFERENCES
+- [C1] Cohere offers North, an enterprise-ready agentic AI platform that enterprises can control and deploy on their own terms.
+  - "North by Cohere is a complete agentic enterprise AI platform that you control and deploy on your terms." https://cohere.com · tier 1 · fetched 2027-01-01
+- [C2] Cohere offers Model Vault, a dedicated model inference platform providing fully-isolated inference with end-to-end encryption.
+  - "Model Vault provides fully-isolated performance inference with end-to-end encryption." https://cohere.com · tier 1 · fetched 2027-01-01
+  - "Model Vault provides fully-isolated, performant inference with Saas simplicity" https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C3] Cohere offers North Code, a sovereign AI coding platform for software development that can run on any model a company chooses.
+  - "Build and review code, catch vulnerabilities before they merge, and run on any model your company chooses." https://cohere.com · tier 1 · fetched 2027-01-01
+- [C4] Cohere serves financial services customers with AI for back-office automation, customer service operations, and investment team support.
+  - "Automate routine back-office work" https://cohere.com · tier 1 · fetched 2027-01-01
+- [C5] Cohere targets public sector customers with AI for workflow automation, constituent answers, and emergency intelligence.
+  - "Automate workflows, unify systems, and surface real-time insights to serve citizens faster, more securely, and at lower cost." https://cohere.com · tier 1 · fetched 2027-01-01
+- [C6] Cohere and Aleph Alpha completed a business combination, creating a global sovereign AI company.
+  - "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse" https://cohere.com · tier 1 · fetched 2027-01-01
+  - "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse" https://cohere.com/about · tier 1 · fetched 2027-01-01
+  - "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse" https://cohere.com/products · tier 1 · fetched 2027-01-01
+  - "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse" https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C7] Cohere Expands Its Sovereign AI Platform with AISLE and cubic, according to a recent Cohere blog headline.
+  - "Cohere Expands Its Sovereign AI Platform with AISLE and cubic" https://cohere.com · tier 1 · fetched 2027-01-01
+- [C8] Cohere offers Command, Transcribe, Embed, Rerank, and Parse models alongside its platform products.
+  - "Tools for generative AI, advanced search, and multilingual capabilities—built to keep your enterprise in full control." https://cohere.com · tier 1 · fetched 2027-01-01
+- [C9] Cohere was founded in 2019 in Toronto.
+  - "Cohere was founded in 2019 in Toronto with a bold vision" https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C10] Cohere raised nearly $1 billion across four major funding rounds (Series A through D) between 2021 and 2024.
+  - "Between 2021 and 2024, we secured four major funding rounds (Series A through D), raising nearly $1 billion." https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C11] Cohere launched Cohere Labs in 2022 as its open science initiative for solving complex machine learning problems.
+  - "In 2022, we launched Cohere Labs, our open science initiative for solving complex machine learning problems." https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C12] Cohere launched North in 2025 as its turnkey AI platform for workplace productivity.
+  - "In 2025, we launched North, our turnkey AI platform for workplace productivity." https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C13] Cohere has offices in Toronto, London, Berlin, Paris, Montreal, Ottawa, New York, Seoul, Prague and San Francisco.
+  - "Building worldwide Toronto London Berlin Paris Montreal Ottawa New York Seoul Prague San Francisco" https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C14] Cohere Labs has more than 4,500 community members and has published over 100 research papers.
+  - "Today, Cohere Labs has 4,500+ community members and has published over 100 research papers." https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C15] Cohere offers North Code, an enterprise AI coding platform.
+  - "North Code Enterprise AI coding platform" https://cohere.com/about · tier 1 · fetched 2027-01-01
+  - "North Code Enterprise AI coding platform" https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C16] Cohere offers Private Deployments that run on-prem or in isolated VPCs.
+  - "Private Deployments On-prem or isolated VPCs" https://cohere.com/about · tier 1 · fetched 2027-01-01
+  - "Secure your data by deploying within your virtual private cloud (VPC) environment, on-premises, or dedicated, Cohere-managed Model Vault." https://cohere.com/products · tier 1 · fetched 2027-01-01
+  - "Private Deployments On-prem or isolated VPCs" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C17] Cohere's leadership team includes François Chadwick as Chief Financial Officer.
+  - "François Chadwick Chief Financial Officer" https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C18] Cohere's executive team includes Jaya Baloo as Chief Information Security Officer.
+  - "Jaya Baloo Chief Information Security Officer" https://cohere.com/about · tier 1 · fetched 2027-01-01
+- [C19] Cohere offers North, an enterprise-ready AI workspace for business with agents, automations, and document generation.
+  - "An enterprise-grade AI workspace, designed for immediate impact." https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C20] Cohere offers Compass, an intelligent enterprise search system that is grounded in enterprise data.
+  - "Grounded in enterprise data for reliable, trustworthy AI outputs" https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C21] Cohere's Command model supports 23 languages for global communication and discovery.
+  - "Multilingual: Supports 23 languages for global communication and discovery" https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C22] Cohere's Transcribe speech recognition model supports 14 languages.
+  - "Supports 14 languages and is robust to real-world conversational environments" https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C23] Cohere offers North Code, an enterprise AI coding platform it describes as sovereign AI coding for the enterprise.
+  - "Meet North Code, sovereign AI coding for the enterprise" https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C24] Cohere's Parse document vision model is built for high-volume workloads at low cost.
+  - "Delivers high-quality parsing at low cost, built for high-volume workloads." https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C25] Cohere offers customization that trains its models on a customer's proprietary data.
+  - "Train our models on your proprietary data and partner with us to create unique AI solutions that fit your use cases, needs, and infrastructure." https://cohere.com/products · tier 1 · fetched 2027-01-01
+- [C26] Cohere offers Model Vault, a dedicated, fully managed platform for running Cohere's latest models alongside leading open-weight models.
+  - "Model Vault is our dedicated, fully managed platform to run Cohere’s latest models, alongside leading open-weight models securely, at scale, and with guaranteed performance." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C27] Cohere prices Model Vault based on the GPUs each model runs on and the number of replicas.
+  - "Pricing is based on the GPUs your model runs on and the number of replicas." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C28] Cohere offers private deployment of all its products and bespoke model customization for enterprise customers.
+  - "Cohere supports bespoke model customization for our enterprise customers along with private deployment of all our products." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C29] Cohere's Model Vault promotional hourly price for an L4 24GB GPU is $1.00 through March 31, 2027.
+  - "L4 24GB* $3.00 $1.00" https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C30] Cohere charges production API calls on a pay-as-you-go basis, with bills issued at the end of each calendar month or when outstanding balances reach $250.
+  - "API calls made from a Production key will be billed on a pay-as-you-go basis. Your bill will be issued at the end of every calendar month or when you reach $250 in outstanding balances." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C31] Cohere's Command model is priced at $1.00 per 1M input tokens and $2.00 per 1M output tokens for existing customers.
+  - "Command pricing is $1.00/1M tokens for input and $2.00/1M tokens for output" https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C32] Cohere offers Compass, an intelligent search and discovery system that surfaces insights from across a business.
+  - "Our intelligent search and discovery system designed to surface insights from across your business." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C33] Cohere provides free Trial API keys that are rate limited and not permitted for production or commercial use.
+  - "API calls made from a Trial API key are free. However, trial keys are rate limited and are not permitted to be used for production or commercial purposes." https://cohere.com/pricing · tier 1 · fetched 2027-01-01
+- [C34] Cohere offers a $2,000 annual allowance for learning and education to its employees.
+  - "We offer a $2,000 annual allowance for learning and education." https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C35] Cohere has offices in Toronto, Berlin, London, Paris, Prague, New York, San Francisco, Montreal, Ottawa, and Seoul.
+  - "We have offices in Toronto, Berlin, London, Paris, Prague, New York, San Francisco, Montreal, Ottawa, and Seoul" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C36] Cohere has contributed 125+ research papers to the field of AI research.
+  - "Publish and present alongside colleagues who have contributed 125+ research papers to the field." https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C37] Cohere builds frontier foundation models and enterprise AI solutions that help teams do more without giving up control.
+  - "We build frontier foundation models and enterprise AI solutions that help teams do more, without giving up control." https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C38] Cohere offers North Code, a sovereign AI coding platform for the enterprise.
+  - "Meet North Code, sovereign AI coding for the enterprise" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C39] Cohere operates as a globally dispersed company with a remote-friendly work culture.
+  - "Globally dispersed company, with a remote-friendly work culture" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C40] Cohere has a Cohere Labs research lab and an Open Science Community.
+  - "Cohere Labs Cohere’s ML research lab" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C41] Cohere provides six weeks of paid vacation and six months of fully paid parental leave to employees.
+  - "Six weeks’ paid vacation" https://cohere.com/careers · tier 1 · fetched 2027-01-01
+- [C42] The company has 9 open Business Operations roles: Accounts Payable Manager (1), Analyst Relations Manager (1), Counsel, Commercial Technology (1), Direct Strategic Sourcing Lead (1), Financial Reporting Manager (1), Manager, Corporate Accounting (1), RevOps Deal Desk Analyst (1), Senior Counsel, Product and Technology (1), and 1 other title.
+  - "Business Operations: 9 open roles Accounts Payable Manager (United States) Analyst Relations Manager (Toronto) Counsel, Commercial Technology (United Kingdom) Direct Strategic Sourcing Lead (San Francisco) Financial Reporting Manager (Canada) Manager, Corporate Accounting (San Francisco) RevOps Deal Desk Analyst (New York) Senior Counsel, Product and Technology (Toronto) Sr. Counsel, Public Sector..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C43] The company has 1 open "Accounts Payable Manager" role.
+  - "Accounts Payable Manager (United States)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C44] The company has 1 open "Financial Reporting Manager" role.
+  - "Financial Reporting Manager (Canada)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C45] The company has 1 open "Manager, Corporate Accounting" role.
+  - "Manager, Corporate Accounting (San Francisco)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C46] The company has 1 open "RevOps Deal Desk Analyst" role.
+  - "RevOps Deal Desk Analyst (New York)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C47] The company has 2 open Data & Analytics roles: Senior Staff Data Engineer (1), Staff Software Engineer, Agentic Analytics (1).
+  - "Data & Analytics: 2 open roles Senior Staff Data Engineer (United States) Staff Software Engineer, Agentic Analytics (United States)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C48] The company has 4 open Data Quality (Contract) roles: Data Annotation Specialist - German Writer/Translator (1), Data Annotation Specialist, Engineering (civil, mechanical, electrical, chemical) (1), Data Annotation Specialist, Generalist (1), Data Annotation Specialist, Safety (1).
+  - "Data Quality (Contract): 4 open roles Data Annotation Specialist - German Writer/Translator (Canada) Data Annotation Specialist, Engineering (civil, mechanical, electrical, chemical) (Canada) Data Annotation Specialist, Generalist (Canada) Data Annotation Specialist, Safety (Canada)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C49] The company has 23 open Engineering & Infra roles: Forward Deployed Engineer, Agentic Platform (2), Engineering Manager, AI Products (1), Engineering Manager, FDE Agentic Platform (1), Forward Deployed Engineer, Agentic Platform (Europe) (1), Forward Deployed Engineer, Agentic Platform (Korea) (1), Forward Deployed Engineer, Agentic Platform (UK Public Sector) (1), Forward Deployed Engineer, Agentic Platform Japan (1), Forward Deployed Engineer, Inference (1), and 14 other titles.
+  - "Engineering & Infra: 23 open roles Engineering Manager, AI Products (Toronto) Engineering Manager, FDE Agentic Platform (Canada) Forward Deployed Engineer, Agentic Platform (Middle East) Forward Deployed Engineer, Agentic Platform (San Francisco) Forward Deployed Engineer, Agentic Platform (Europe) (Europe) Forward Deployed Engineer, Agentic Platform (Korea) (Korea) Forward Deployed Engineer, Agen..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C50] The company has 3 open Government & Public Policy roles: Government Affairs Lead - Middle East (UAE or Saudi Arabia based) (1), Government Affairs Lead – Germany (Berlin‑Based) (1), Manager, Government Affairs & Public Policy - Japan (1).
+  - "Government & Public Policy: 3 open roles Government Affairs Lead - Middle East (UAE or Saudi Arabia based) (United Arab Emirates) Government Affairs Lead – Germany (Berlin‑Based) (Berlin) Manager, Government Affairs & Public Policy - Japan (Japan)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C51] The company has 9 open Marketing roles: Enterprise B2B Communications Manager (1), Field Marketing Manager, APAC (1), PR & Communications Manager - Germany (1), Performance Marketing Manager, PLG (1), Product & Technology Communications Manager (1), Senior Associate, Corporate Affairs Events (1), Senior Field Marketing Manager, EMEA & UK (1), Senior Specialist, Developer Marketing (1), and 1 other title.
+  - "Marketing: 9 open roles Enterprise B2B Communications Manager (United States) Field Marketing Manager, APAC (Singapore) PR & Communications Manager - Germany (Berlin) Performance Marketing Manager, PLG (Toronto) Product & Technology Communications Manager (United States) Senior Associate, Corporate Affairs Events (Toronto) Senior Field Marketing Manager, EMEA & UK (Germany) Senior Specialist, Deve..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C52] The company has 21 open Modeling roles: AI Engineer - Cybersecurity (1), Member of Technical Staff - Post-Training (Reinforcement Learning & Generalization) (1), Member of Technical Staff - Post-training (Data Infrastructure) (1), Member of Technical Staff - RL Environments (1), Member of Technical Staff - Sovereign AI (1), Member of Technical Staff, Agent Code (1), Member of Technical Staff, Agentic Environments (1), Member of Technical Staff, Integration/RL Team (Research Engineer) (1), and 13 other titles.
+  - "Modeling: 21 open roles AI Engineer - Cybersecurity (Prague) Member of Technical Staff - Post-Training (Reinforcement Learning & Generalization) (Europe) Member of Technical Staff - Post-training (Data Infrastructure) (United States) Member of Technical Staff - RL Environments (London) Member of Technical Staff - Sovereign AI (Canada) Member of Technical Staff, Agent Code (London) Member of Techni..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C53] The company has 8 open People Operations roles: HR Business Partner (1), Lead Tech Compensation Business Partner (1), People Operations Generalist (1), Senior Internal Events Manager (1), Talent Acquisition Programs and Data Partner (1), Talent Attraction & Experience Lead (Contract) (1), Talent Partner, G&A (1), Talent Partner, Modeling (1).
+  - "People Operations: 8 open roles HR Business Partner (Toronto) Lead Tech Compensation Business Partner (New York) People Operations Generalist (Toronto) Senior Internal Events Manager (Toronto) Talent Acquisition Programs and Data Partner (London) Talent Attraction & Experience Lead (Contract) (Canada) Talent Partner, G&A (United States) Talent Partner, Modeling (New York)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C54] The company has 13 open Product & Design roles: Manager of Technical Writing (1), Product Manager, Agent Harness & Modelling (1), Product Manager, Inference Platform (1), Public Sector Delivery Analyst (1), Senior Technical Program Manager, GPU Infrastructure & Capacity Management (1), Staff Technical Program Manager, Machine Learning (1), Technical Program Manager, AI Delivery (1), Technical Program Manager, AI Delivery (Dammam) (1), and 5 other titles.
+  - "Product & Design: 13 open roles Manager of Technical Writing (Canada) Product Manager, Agent Harness & Modelling (Toronto) Product Manager, Inference Platform (Toronto) Public Sector Delivery Analyst (Ottawa) Senior Technical Program Manager, GPU Infrastructure & Capacity Management (Toronto) Staff Technical Program Manager, Machine Learning (London) Technical Program Manager, AI Delivery (Canada)..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C55] The company has 43 open Revenue roles: Business Development Representative (2), Account Executive (1), Account Executive Japan (1), Account Executive Korea (1), Account Executive, META (1), Account Executive, SLED (West) (1), Adoption Specialist - Infrastructure & Agentic (1), Business Development Representative Japan (1), and 34 other titles.
+  - "Revenue: 43 open roles Account Executive (Singapore) Account Executive Japan (Japan) Account Executive Korea (Korea) Account Executive, META (Dubai) Account Executive, SLED (West) (United States) Adoption Specialist - Infrastructure & Agentic (Toronto) Business Development Representative (Paris) Business Development Representative (United Kingdom) Business Development Representative Japan (Japan)..." https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C56] The company has 1 open "Senior Account Executive - Financial Services, UK&I" role.
+  - "Senior Account Executive - Financial Services, UK&I (United Kingdom)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C57] The company has 4 open Security roles: Member of Technical Staff, Security (1), Product Security Engineer, North Security (1), Senior Security Operations Engineer (1), Software Engineer, Security (1).
+  - "Security: 4 open roles Member of Technical Staff, Security (Toronto) Product Security Engineer, North Security (Toronto) Senior Security Operations Engineer (United States) Software Engineer, Security (Toronto)" https://jobs.ashbyhq.com/cohere · tier 1 · fetched 2027-01-01
+- [C58] Cohere and Aleph Alpha signed a definitive business combination agreement, which remains subject to final regulatory approvals.
+  - "We are announcing the signing of a definitive business combination agreement with Aleph Alpha, following the release of our planned partnership in April of this year." https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C59] The combined Cohere will increase its employee headcount to more than 1,000 across Canada and Europe once the transaction closes.
+  - "The transaction will increase Cohere's employee headcount to more than 1,000 across both continents" https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C60] Cohere plans to be dual-headquartered in Berlin and Toronto, with Aleph Alpha's Heidelberg office kept as a research center.
+  - "with plans for the company to be dual-headquartered in Berlin and in Toronto and to keep Aleph Alpha’s Heidelberg office as a research center." https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C61] Ilhan Scheer, currently Co-CEO of Aleph Alpha, will become Chief Operating Officer of Cohere effective upon deal close.
+  - "Ilhan Scheer, currently Co-CEO of Aleph Alpha, will become Chief Operating Officer of Cohere, leading the company's global operating model and organizational scaling." https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C62] Samuel Weinbach will become Chief Research Officer of Cohere, contingent on completion of the transaction.
+  - "Samuel Weinbach, co-founder and Co-Chief Research Officer of Aleph Alpha, will become Chief Research Officer of Cohere, advancing the company's research and technological development." https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C63] Cohere plans to deliver sovereign AI on STACKIT, the sovereign cloud service of Schwarz Digits, through its partnership with the Schwarz Group companies.
+  - "The company will also advance its partnership with the companies of Schwarz Group to deliver sovereign AI on STACKIT, Schwarz Digits sovereign cloud service" https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement · tier 1 · fetched 2027-01-01
+- [C64] Cohere and Aleph Alpha announced plans to join forces to provide an independent, enterprise-grade sovereign AI alternative.
+  - "We’re joining forces with Aleph Alpha to provide the world with an independent, enterprise-grade sovereign alternative in an era of growing AI concentration." https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C65] The Cohere and Aleph Alpha combination is a planned deal and not yet completed as of this announcement.
+  - "Through the planned deal, collectively we aim to deliver a secure alternative for customized AI in highly-regulated sectors" https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C66] Schwarz Group companies intend to back Cohere's upcoming Series E funding as lead investor with a $600M (€500M) structured financing commitment.
+  - "the companies of Schwarz Group intend to back our upcoming Series E funding as lead investor with a $600M (€500M) structured financing commitment." https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C67] Cohere plans to deliver a sovereign AI offering for highly-regulated sectors including public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare.
+  - "we aim to deliver a secure alternative for customized AI in highly-regulated sectors - including the public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare." https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C68] Cohere plans to deploy its sovereign offering on STACKIT, the cloud service of Schwarz Group, with the combined entity partnering with Schwarz Group companies.
+  - "the combined entity will partner with the companies of Schwarz Group, an international leader in the retail industry, to deploy a sovereign offering on its cloud service STACKIT." https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C69] Cohere's CEO says the partnership accelerates Cohere's global expansion and its mission to deliver sovereign AI to nations around the world.
+  - "Combining the strengths of Cohere and Aleph Alpha accelerates our global expansion and advances our mission to deliver sovereign AI to nations around the world." https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C70] Cohere's leadership states the company will give enterprises and governments across Canada, Europe, and the world secure AI implementation with data remaining under their control.
+  - "Together, we will give enterprises and governments across Canada, Europe, and the world the technology to move from exploration to rapid, secure implementation" https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C71] Cohere's Co-Founder and CEO Aidan Gomez is quoted in the announcement.
+  - "Our Co-Founder and CEO, Aidan Gomez comments:" https://cohere.com/blog/cohere-alephalpha-join-forces · tier 1 · fetched 2027-01-01
+- [C72] Cohere and Aleph Alpha signed a definitive agreement to combine, announced on 16 September 2026.
+  - "Cohere and Aleph Alpha have signed a definitive agreement to combine, five months after announcing the plan." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C73] The combined company will operate as Cohere with headquarters in Berlin and Toronto and more than 1,000 staff, subject to final regulatory approval.
+  - "The company will operate as Cohere, with headquarters in Berlin and Toronto and more than 1,000 staff. The deal still needs final regulatory approval." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C74] Cohere expects the Aleph Alpha combination to close later in 2026.
+  - "The companies expect the deal to close later this year." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C75] Cohere has raised about $1.6bn in funding.
+  - "Cohere has raised about $1.6bn, according to the announcement." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C76] Cohere's investors include Nvidia, AMD Ventures, Salesforce Ventures, Oracle and Cisco.
+  - "Its investors include Nvidia, AMD Ventures, Salesforce Ventures, Oracle and Cisco." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C77] Ilhan Scheer, Aleph Alpha's co-chief executive, will become Cohere's chief operating officer once the deal closes.
+  - "Ilhan Scheer, Aleph Alpha's co-chief executive, will become Cohere's chief operating officer." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C78] Samuel Weinbach will become Cohere's chief research officer once the deal closes.
+  - "Samuel Weinbach, Aleph Alpha's co-founder and co-chief research officer, will become Cohere's chief research officer." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+  - "Samuel Weinbach, co-founder and Co-Chief Research Officer of Aleph Alpha, will become Chief Research Officer of Cohere" https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C79] Cohere plans to offer AI that meets the sovereignty requirements of both Canada and Germany and will be the first foundation model developer based on both sides of the Atlantic.
+  - "The companies say Cohere will be the first foundation model developer based on both sides of the Atlantic. It will offer AI that meets the sovereignty requirements of both Canada and Germany." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C80] Cohere plans to expand its work with Schwarz Group to deliver sovereign AI on STACKIT, the cloud service of Schwarz Digits.
+  - "Cohere will also expand its work with Schwarz Group, the owner of Lidl and Kaufland. The aim is to deliver sovereign AI on STACKIT, the cloud service of Schwarz Digits." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C81] OpenText and Cohere announced a partnership under which OpenText will add Cohere's North agent platform and models to its Aviator AI agents.
+  - "OpenText will add Cohere's North agent platform and its models to its own Aviator AI agents." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C82] OpenText expects the joint Cohere product targeting governments and regulated industries to reach customers in early 2027.
+  - "OpenText expects it to reach customers in early 2027." https://thenextweb.com/news/cohere-aleph-alpha-definitive-agreement-transatlantic-sovereign-ai · tier 3 · fetched 2027-01-01
+- [C83] Cohere and Aleph Alpha announced on September 16, 2026 that they have signed a definitive business combination agreement.
+  - "Cohere and Aleph Alpha announced on September 16, 2026 that they have signed a definitive business combination agreement" https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C84] The combined Cohere company will be dual-headquartered in Berlin and Toronto.
+  - "The unified company will operate globally as Cohere and will be dual-headquartered in Berlin and Toronto." https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C85] The Cohere and Aleph Alpha combination is subject to final regulatory approvals and is expected to close later in 2026.
+  - "The transaction remains subject to final regulatory approvals and is expected to close later in 2026." https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C86] The transaction is expected to increase Cohere's employee headcount to more than 1,000 across both continents.
+  - "The transaction will increase Cohere’s employee headcount to more than 1,000 across both continents, according to the companies." https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C87] Cohere plans to keep Aleph Alpha's Heidelberg office as a research center.
+  - "the company plans to keep Aleph Alpha’s Heidelberg office as a research center." https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C88] Ilhan Scheer will become Chief Operating Officer of Cohere upon deal close.
+  - "Ilhan Scheer, currently Co-CEO of Aleph Alpha, will become Chief Operating Officer of Cohere, leading the company’s global operating model and organizational scaling." https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C89] Cohere plans to deliver sovereign AI on STACKIT, the sovereign cloud service of Schwarz Digits, as its technical backbone.
+  - "The combined company will also advance its partnership with the companies of Schwarz Group to deliver sovereign AI on STACKIT, Schwarz Digits’ sovereign cloud service" https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C90] In April 2026, Schwarz Group stated its intent to back Cohere's upcoming Series E round as lead investor with a $600 million commitment.
+  - "the companies of Schwarz Group stated their intent to back Cohere’s upcoming Series E funding round as lead investor with a $600 million (€500 million) structured financing commitment" https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C91] Cohere plans to serve governments and regulated industries with sovereign AI, naming the public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare.
+  - "naming the public sector, finance, defense, energy, manufacturing, telecommunications, and healthcare" https://www.unite.ai/cohere-signs-definitive-combination-agreement-with-aleph-alpha/ · tier 3 · fetched 2027-01-01
+- [C92] Cohere Inc. is a Canadian multinational technology company focused on artificial intelligence that specializes in large language models and AI products for regulated industries.
+  - "Cohere Inc. is a Canadian multinational technology company focused on artificial intelligence. It specializes in large language models and AI products for regulated industries, particularly the finance, healthcare, manufacturing, energy fields, and public sector." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C93] Cohere is headquartered in Toronto, with offices in Montreal, New York City, San Francisco, London, Paris, and Seoul.
+  - "It is headquartered in Toronto, with offices in Montreal, New York City, San Francisco, London, Paris, and Seoul." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C94] Cohere reported revenue of $240 million in February 2026, according to CNBC.
+  - "In February 2026, CNBC reported Cohere's revenue as $240 million." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C95] Cohere's annualized revenue reached $150 million in October 2025.
+  - "In October 2025, Cohere's annualized revenue reached $150 million." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C96] In September 2025, Cohere raised an additional $100 million in a second funding round at a valuation of approximately $7 billion.
+  - "In September 2025, Cohere announced a second funding round, raising an additional $100 million and increasing its valuation to approximately $7 billion." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C97] In 2025, Cohere raised US$500 million in a funding round led by Radical Ventures and Inovia Capital at a valuation of US$6.8 billion.
+  - "In 2025, Cohere raised US$500 million in a funding round led by Radical Ventures and Inovia Capital, for a valuation of US$6.8 billion." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C98] Cohere hired Francois Chadwick as its first Chief Financial Officer in August 2025.
+  - "In August 2025, Cohere hired Joelle Pineau as Chief A.I. Officer and Francois Chadwick, a former Uber executive and KPMG US partner, as its first Chief Financial Officer." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C99] Cohere agreed to a definitive merger agreement with Aleph Alpha in September 2026, with the combined company operating under the Cohere name with headquarters in Toronto and Berlin.
+  - "In September 2026, Cohere and Aleph Alpha signed a definitive merger agreement." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C100] Cohere's generative AI technology is embedded into several Oracle products, and its chat capabilities are embedded into Salesforce products.
+  - "Cohere's generative AI technology is embedded into several Oracle products, and its chat capabilities are embedded into Salesforce products." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C101] The Cohere platform is available through an API as a managed service and through platforms such as Amazon SageMaker and Google's Vertex AI.
+  - "The Cohere platform is available through an API as a managed service and through platforms such as Amazon SageMaker and Google's Vertex AI." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C102] In February 2025, a consortium of 14 publishing companies sued Cohere for copyright infringement.
+  - "In February 2025, a consortium of 14 publishing companies including The Atlantic, Condé Nast, and Forbes sued Cohere for copyright infringement" https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C103] Cohere's North platform was among the AI offerings integrated into the launch of SAP's European AI Cloud in November 2025.
+  - "In November 2025, Cohere's North platform was among the AI offerings integrated into the launch of SAP's European AI Cloud." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C104] In July 2025, Cohere announced a partnership with Bell Canada to provide AI services to government and enterprise customers.
+  - "In July 2025, Cohere announced a partnership with Bell Canada to provide AI services to government and enterprise customers." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C105] Cohere acquired Ottogrid, a Vancouver-based market research platform provider, in May 2025.
+  - "In May 2025, Cohere acquired Ottogrid, a Vancouver-based platform that develops enterprise tools for automating certain kinds of market research" https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C106] Cohere received $240 million in public funding from the Canadian government in December 2024 to support a domestic AI data center.
+  - "In December 2024, Cohere received $240 million in public funding from the Canadian government as part of the Canadian Sovereign AI Compute Strategy to support the construction of a domestic AI data center." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C107] Cohere has more than 450 employees as of 2025.
+  - "Number of employees 450+ (2025)" https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+- [C108] Cohere's Aleph Alpha deal was reported to make the combined companies worth $20 billion, according to an anonymous individual cited by the New York Times.
+  - "an anonymous individual told New York Times it would make the combined companies worth $20 billion." https://en.wikipedia.org/wiki/Cohere · tier 3 · fetched 2027-01-01
+
+## AUDIT TRAIL
+_Nothing was dropped._
